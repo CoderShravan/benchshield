@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "benchshield_desk",
+      "front_man": "safety_advisor",
+      "aliases": [
+        "benchshield_desk",
+        "safety_advisor"
+      ],
+      "url": "benchshield_desk"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "benchshield_desk",
+  "front_man": "safety_advisor",
+  "available": false,
+  "reason": "This is a static bundle; a public MCP facade requires an application host."
+}

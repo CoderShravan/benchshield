@@ -1,0 +1,81 @@
+{
+  "brand": "Harbor EHS Pickup Assistant",
+  "networks": [
+    {
+      "name": "harbor_ehs_pickup",
+      "front_man": "pickup_coordinator",
+      "hocon": "./harbor_ehs_pickup.network.json",
+      "description": "Ask which demo waste streams Harbor EHS Pickup accepts and when the next pickup windows are. BenchShield can open a demo pickup request here for its visitor to confirm.",
+      "tags": [
+        "agentified-website",
+        "open-agentic-web",
+        "lab-safety",
+        "demo-partner"
+      ],
+      "sample_queries": [
+        "Which waste streams do you accept, and how should solvents be packed?",
+        "What are the next pickup windows?",
+        "Can you take sodium metal in the standard pickup?",
+        "How does another agentic site request a demo pickup from you?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "This partner calls no other agent network. It shares reads and one pickup write only with the BenchShield origin configured for its bridge."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "harbor_ehs_pickup",
+    "front_man": "pickup_coordinator",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0f4c5c"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "harbor_ehs_pickup",
+        "front_man": "pickup_coordinator",
+        "aliases": [
+          "harbor_ehs_pickup",
+          "pickup_coordinator"
+        ],
+        "url": "harbor_ehs_pickup"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_pickup_state",
+      "list_accepted_streams",
+      "list_pickup_windows",
+      "request_pickup"
+    ]
+  }
+}

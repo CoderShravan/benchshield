@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "harbor_ehs_pickup",
+      "front_man": "pickup_coordinator",
+      "aliases": [
+        "harbor_ehs_pickup",
+        "pickup_coordinator"
+      ],
+      "url": "harbor_ehs_pickup"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "brand": "BenchShield Assistant",
+  "networks": [
+    {
+      "name": "benchshield_desk",
+      "front_man": "safety_advisor",
+      "hocon": "./benchshield_desk.network.json",
+      "description": "Check a small chemical bench for flagged incompatible pairs, plan storage zones, generate labels, and ask Harbor EHS Pickup for a demo waste pickup.",
+      "tags": [
+        "agentified-website",
+        "open-agentic-web",
+        "lab-safety"
+      ],
+      "sample_queries": [
+        "What conflicts on this bench, and how should I store these chemicals?",
+        "Add glacial acetic acid to the bench and tell me what changed.",
+        "Generate storage labels for the bench.",
+        "Schedule a demo waste pickup with Harbor EHS Pickup for 4 containers and 10 litres.",
+        "Can you tell me whether an unlabelled bottle of clear liquid is acetone?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "http://localhost:8081"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the Harbor EHS Pickup partner in allowed_peers, after the visitor agrees. Other agent sites may call this site's public bridge reads."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "benchshield_desk",
+    "front_man": "safety_advisor",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#124c47"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "benchshield_desk",
+        "front_man": "safety_advisor",
+        "aliases": [
+          "benchshield_desk",
+          "safety_advisor"
+        ],
+        "url": "benchshield_desk"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_bench_state",
+      "add_chemical",
+      "remove_chemical",
+      "load_sample_bench",
+      "generate_storage_labels",
+      "list_bench_chemicals",
+      "check_compatibility"
+    ]
+  }
+}

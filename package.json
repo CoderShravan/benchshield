@@ -1,0 +1,21 @@
+{
+  "name": "benchshield-open-agentic-web",
+  "version": "0.1.0",
+  "private": true,
+  "description": "BenchShield: a chemical safety desk and a partner waste-pickup desk, built as two linked Open Agentic Web sites.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build:networks": "node tools/agentify/scripts/build_network.mjs sites/benchshield/benchshield_desk.hocon --manifest sites/benchshield/agent-manifest.json && node tools/agentify/scripts/build_network.mjs sites/ehs-pickup/harbor_ehs_pickup.hocon --manifest sites/ehs-pickup/agent-manifest.json",
+    "check:networks": "node tools/agentify/scripts/build_network.mjs sites/benchshield/benchshield_desk.hocon --manifest sites/benchshield/agent-manifest.json --check && node tools/agentify/scripts/build_network.mjs sites/ehs-pickup/harbor_ehs_pickup.hocon --manifest sites/ehs-pickup/agent-manifest.json --check",
+    "test": "node --test \"sites/benchshield/tests/*.test.mjs\" \"sites/ehs-pickup/tests/*.test.mjs\"",
+    "serve:caller": "node tools/agentify/scripts/serve_site.mjs sites/benchshield --port 8080 --open-as 127.0.0.1",
+    "serve:peer": "node tools/agentify/scripts/serve_site.mjs sites/ehs-pickup --port 8081 --open-as localhost",
+    "check:partners": "node tools/agentify/scripts/check_partner.mjs http://localhost:8081/harbor_ehs_pickup --origin http://127.0.0.1:8080 && node tools/agentify/scripts/check_partner.mjs http://127.0.0.1:8080/benchshield_desk --origin https://caller.example",
+    "set-origins": "node scripts/set_origins.mjs"
+  }
+}

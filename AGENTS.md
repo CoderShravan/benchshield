@@ -1,0 +1,36 @@
+# BenchShield repo guide for agents
+
+Two static sites show a caller agent network and a peer agent network working together under the Open Agentic Web MVP profile.
+
+- `sites/benchshield/` - caller site. Network `benchshield_desk`, front agent `safety_advisor` plus `compatibility_chemist`. It owns the bench inventory, deterministic compatibility engine and storage labels, and calls the partner for waste pickup.
+- `sites/ehs-pickup/` - partner site. Network `harbor_ehs_pickup`, front agent `pickup_coordinator`. It shares accepted waste streams, pickup windows and a pickup-request write window through its action bridge.
+- `tools/agentify/` - vendored copies of the `build_network.mjs`, `serve_site.mjs` and `check_partner.mjs` scripts from `cognizant-ai-labs/agentic-web` (Apache-2.0). See `THIRD_PARTY_NOTICES.md`.
+- `sites/*/runtime/` - the browser runtime copied unchanged from the same repo. Never edit it.
+
+## Commands
+
+Run from the repo root:
+
+```sh
+npm run build:networks      # regenerate *.network.json, agent-mcp.json, .well-known/, bridge manifests
+npm test                    # Node tests for both sites (Node 22+)
+npm run check:networks      # build_network.mjs --check for both sites
+npm run serve:caller        # http://127.0.0.1:8080
+npm run serve:peer          # http://localhost:8081
+npm run check:partners      # check_partner.mjs both directions (servers must be running)
+```
+
+## Hard rules
+
+- Do not hand-edit generated files: `sites/*/*.network.json`, `agent-mcp.json`, `sites/*/.well-known/*`, `sites/*/bridge/action-bridge.html`, `sites/*/bridge/agent-manifest.json`. Change the `.hocon`, manifest or actions module and rebuild. The generated action bridge manifests are rewritten too; only `bridge/bridge-actions.js`, `bridge/pickup-window.js` and `js/*` are hand-written.
+- Do not edit `sites/*/runtime/`.
+- Agent instructions and published JSON are public: no keys, tokens or personal data in them.
+- Local action writes return `{ok: false, reason, field}` and change nothing on refusal; unexpected failures throw (the runtime reports "unknown").
+- An irreversible action on a local page must have a read-only check and a confirmation dialog. Currently the only irreversible write is the partner's `request_pickup`, confirmed in the partner's own window.
+- Any helper added in `site-actions.js` wraps the page's own method; no business rules duplicated there.
+- When changing URLs or origins, edit `sites/*/js/site-config.js` and the network/manifest through `scripts/set_origins.mjs`, then run `npm run build:networks`.
+
+## Agents
+
+- `.opencode/agents/code-optimizer.md` - trims dead code, duplication and fluff without changing behavior. Run after implementation changes.
+- `.opencode/agents/test-engineer.md` - runs the test suite, network/partner checks, browser conformance if available, and reports gaps without editing source.
