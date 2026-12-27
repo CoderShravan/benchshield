@@ -66,7 +66,8 @@ Behaviour coverage preserves the pre-redesign baseline: default bench, all three
 
 - `ui-reviewer` round 1 at `16658eb`: **FAIL** — 1 blocker (peer privacy notice wording) + 10 minor. Fixed in `e2960f0`.
 - `ui-reviewer` round 2 at `e2960f0`: **FAIL** — 1 blocker (self-referential CSS custom properties) + 5 minor. Fixed in `d2bd946`.
-- `ui-reviewer` round 3 at `d2bd946`: _pending final reply — update this line with the final verdict._
+- `ui-reviewer` round 3 at `d2bd946`: **FAIL** — 1 blocker (peer `gap: var(--space-2)` used an undefined custom property) + 2 minor (peer header wrapped awkwardly at 768 px; pickup-window field errors were overridden by a stronger ink selector). Fixed in `0b41bc0`: peer detail summaries use `gap: 8px`, the peer two-row header breakpoint is 860 px, and field errors compute to danger red at 16 px; peer 360/768/1440 screenshots recaptured. Remaining doc placeholder noted and fixed in this commit.
+- `ui-reviewer` round 4 at `213dade`: **PASS** — 0 blockers; 1 minor (this verification record still had the round-3 placeholder line, fixed in this commit). Playwright: 24 passed, 3 expected missing-baseline snapshot failures; 40 Node tests pass; networks and partners OK; Never-change diff clean; fresh 360/768/1440 screenshots and pickup-window error state inspected.
 - `web-design-guidelines` self-review on the changed files: applied real findings (visible focus, 44 px targets, `touch-action`, tap highlight, reduced motion, explicit transitions, semantic buttons/links, labeled inputs, `aria-live`/`role="alert"` updates, theme-color, native select colors, skip link, no `outline: none`/`transition: all`/zoom blocking). Runtime-owned files were not edited per repo rules.
 
 ## Pending owner approval
