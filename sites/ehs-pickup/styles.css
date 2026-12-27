@@ -720,7 +720,7 @@ svg {
 .how-details summary {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-2);
+  gap: 8px;
   min-height: 44px;
   list-style: none;
   cursor: pointer;
@@ -1029,7 +1029,7 @@ svg {
 #agent-app details > summary {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
+  gap: 8px;
   min-height: 44px;
   list-style: none;
 }
@@ -1261,7 +1261,7 @@ body.pickup-window .window-card h2 {
   font-size: 24px;
 }
 
-body.pickup-window .window-card p {
+body.pickup-window .window-card p:not(.field-error) {
   margin-bottom: 8px;
   font-size: 16px;
   color: var(--ink-soft);
@@ -1353,7 +1353,7 @@ body.pickup-window .reference {
   }
 }
 
-@media (max-width: 720px) {
+@media (max-width: 860px) {
   .site-header {
     position: static;
   }
@@ -1373,7 +1373,9 @@ body.pickup-window .reference {
     width: 100%;
     gap: 0 16px;
   }
+}
 
+@media (max-width: 720px) {
   .section {
     scroll-margin-top: 12px;
   }
