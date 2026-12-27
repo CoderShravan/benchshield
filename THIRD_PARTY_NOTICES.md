@@ -26,4 +26,6 @@ Both sites bundle local Latin-subset WOFF2 files from Google Fonts under `sites/
 
 Design references (Behance OPal project `254927067`, Dribbble VineWinner shot `26831415`) were used for visual direction only; no assets, images, logos or copy from them are included. See `docs/DESIGN.md`.
 
+`.opencode/skills/web-design-guidelines/` is a copy of Vercel's `web-design-guidelines` skill (`SKILL.md` + bundled `references/command.md`, pinned by the skill to `vercel-labs/web-interface-guidelines` commit `434b7f91364665f2f733b310ec54809bf8f37937`) from `vercel-labs/agent-skills`; see the upstream repositories for license/attribution.
+
 No third-party JavaScript libraries, trackers, images or CDN assets are loaded by either site.

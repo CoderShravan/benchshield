@@ -249,6 +249,8 @@ AGENTS.md                 instructions for coding agents working in this repo
 - **test-engineer**: runs the test suites, network/partner checks and conformance where available, probes edge cases and failure paths, and reports evidence without editing source.
 - **desloppy**: finds sloppy/template-generated UI patterns (card soup, amateur art, spacing drift, ugly states, weak hierarchy) and redesigns sections using the reference-informed design system.
 - **frontend-polish**: baselines screenshots, improves the rendered UI with the design skills, keeps only improvements confirmed by re-screenshots, and verifies tests + conformance.
+- **ui-reviewer**: read-only reviewer that loads `benchshield-ui` + `web-design-guidelines`, checks diffs against the "Never change" list, runs Playwright and reports PASS / FAIL / INCOMPLETE.
+- **ui-redesigner**: primary lead for the phased BenchShield UI redesign under `benchshield-ui`, with audit, Playwright safety net, approval checkpoints and verification evidence.
 
 **Skills** (`.opencode/skills/`):
 
@@ -258,6 +260,7 @@ AGENTS.md                 instructions for coding agents working in this repo
 - **accessibility-audit** — semantics, keyboard, focus, contrast, reduced motion and runtime dialog invariants.
 - **responsive-performance** — mobile layout, local-font/asset budgets, lightweight JS and measured verification.
 - **benchshield-ui** — owner-supplied product design system and guardrails for BenchShield UI/CSS/layout/copy changes (tokens, type, hazard-label frame, prohibited visual patterns, protected safety/agent contracts, states and accessibility). It takes precedence for BenchShield visual work; the current live UI has not yet been migrated to it.
+- **web-design-guidelines** — Vercel Web Interface Guidelines review snapshot (`.opencode/skills/web-design-guidelines/`), used by `ui-reviewer` and Phase 4 verification.
 
 Ask OpenCode to run any agent as a subagent (for example, "use desloppy to audit the hero and assistant section" or "use frontend-polish to improve the mobile layout").
 
