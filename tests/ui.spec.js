@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-const URL = process.env.BASE_URL || 'http://localhost:8080';
+const URL = process.env.BASE_URL || 'http://127.0.0.1:8080';
 
 for (const width of [360, 768, 1440]) {
   test.describe(`${width}px`, () => {

@@ -13,9 +13,14 @@
     "build:networks": "node tools/agentify/scripts/build_network.mjs sites/benchshield/benchshield_desk.hocon --manifest sites/benchshield/agent-manifest.json && node tools/agentify/scripts/build_network.mjs sites/ehs-pickup/harbor_ehs_pickup.hocon --manifest sites/ehs-pickup/agent-manifest.json",
     "check:networks": "node tools/agentify/scripts/build_network.mjs sites/benchshield/benchshield_desk.hocon --manifest sites/benchshield/agent-manifest.json --check && node tools/agentify/scripts/build_network.mjs sites/ehs-pickup/harbor_ehs_pickup.hocon --manifest sites/ehs-pickup/agent-manifest.json --check",
     "test": "node --test \"sites/benchshield/tests/*.test.mjs\" \"sites/ehs-pickup/tests/*.test.mjs\"",
+    "test:ui": "playwright test",
     "serve:caller": "node tools/agentify/scripts/serve_site.mjs sites/benchshield --port 8080 --open-as 127.0.0.1",
     "serve:peer": "node tools/agentify/scripts/serve_site.mjs sites/ehs-pickup --port 8081 --open-as localhost",
     "check:partners": "node tools/agentify/scripts/check_partner.mjs http://localhost:8081/harbor_ehs_pickup --origin http://127.0.0.1:8080 && node tools/agentify/scripts/check_partner.mjs http://127.0.0.1:8080/benchshield_desk --origin https://caller.example",
     "set-origins": "node scripts/set_origins.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1"
   }
 }
