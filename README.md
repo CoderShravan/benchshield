@@ -257,6 +257,7 @@ AGENTS.md                 instructions for coding agents working in this repo
 - **ux-heuristics-audit** — 12-point usability and interaction-state audit.
 - **accessibility-audit** — semantics, keyboard, focus, contrast, reduced motion and runtime dialog invariants.
 - **responsive-performance** — mobile layout, local-font/asset budgets, lightweight JS and measured verification.
+- **benchshield-ui** — owner-supplied product design system and guardrails for BenchShield UI/CSS/layout/copy changes (tokens, type, hazard-label frame, prohibited visual patterns, protected safety/agent contracts, states and accessibility). It takes precedence for BenchShield visual work; the current live UI has not yet been migrated to it.
 
 Ask OpenCode to run any agent as a subagent (for example, "use desloppy to audit the hero and assistant section" or "use frontend-polish to improve the mobile layout").
 
