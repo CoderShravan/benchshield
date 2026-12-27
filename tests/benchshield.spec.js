@@ -156,4 +156,21 @@ test.describe("BenchShield behaviour (old-UI baseline)", () => {
     await expect(page.locator("#print-labels")).toBeDisabled();
     await expect(page.locator("#label-panel > *")).toHaveCount(1);
   });
+
+  test("print media isolates the label sheet at sticker proportions", async ({ page }) => {
+    await page.goto("/");
+    await page.locator("#generate-labels").click();
+    await expect(page.locator("#label-panel > *")).toHaveCount(6);
+    await page.emulateMedia({ media: "print" });
+    await expect(page.locator("#label-panel")).toBeVisible();
+    const headerVisibility = await page.locator(".site-header").evaluate((el) => getComputedStyle(el).visibility);
+    expect(headerVisibility).toBe("hidden");
+    const ratio = await page.locator(".label-card").first().evaluate((el) => {
+      const rect = el.getBoundingClientRect();
+      return rect.width / rect.height;
+    });
+    expect(ratio).toBeGreaterThan(1.3);
+    expect(ratio).toBeLessThan(1.5);
+    await page.emulateMedia({ media: "screen" });
+  });
 });

@@ -4,11 +4,13 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="BenchShield turns a small chemical inventory into flagged incompatible pairs, a storage plan and printable labels, then asks a partner waste desk for a demo pickup.">
+    <meta name="theme-color" content="#F4F3EE">
     <title>BenchShield - chemical safety and waste-pickup desk</title>
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <link rel="preload" href="fonts/instrument-serif-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="fonts/instrument-serif-400-italic.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="fonts/manrope-400-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/barlow-semi-condensed-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/barlow-semi-condensed-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/ibm-plex-sans-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/ibm-plex-sans-500-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="styles.css">
     <script type="module" src="js/app.js"></script>
     <script type="module" src="site.js"></script>
@@ -17,301 +19,254 @@
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site-header">
-      <a class="brand" href="#top" aria-label="BenchShield home">
-        <span class="brand-mark" aria-hidden="true">BS</span>
-        <span class="brand-name">BenchShield</span>
-      </a>
-      <nav aria-label="Main navigation">
-        <a href="#bench">Bench</a>
-        <a href="#plan">Plan</a>
-        <a href="#labels">Labels</a>
-        <a href="#pickup">Pickup</a>
-        <a href="#assistant">Assistant</a>
-      </nav>
-      <a class="header-cta" href="#assistant">Ask the bench <span aria-hidden="true">↓</span></a>
+      <div class="container header-inner">
+        <a class="wordmark" href="#top">BenchShield</a>
+        <nav aria-label="Main navigation">
+          <a href="#bench">Bench</a>
+          <a href="#plan">Plan</a>
+          <a href="#labels">Labels</a>
+          <a href="#pickup">Pickup</a>
+        </nav>
+        <a class="header-action" href="#assistant">Ask the assistant</a>
+      </div>
     </header>
 
     <main id="main">
       <section class="hero" id="top" aria-labelledby="hero-heading">
-        <div class="hero-inner">
+        <div class="container hero-grid">
           <div class="hero-copy">
-            <p class="eyebrow eyebrow-signal">Open Agentic Web demo <span class="dot" aria-hidden="true"></span> Lab safety desk</p>
-            <h1 id="hero-heading">Know what is on your bench <em>before</em> you mix it.</h1>
-            <p class="lede">Turn a small chemical inventory into flagged incompatible pairs, a storage plan and printable labels. Then ask a partner waste desk for a demo pickup, with your consent at every boundary.</p>
-            <div class="hero-actions">
-              <a class="button button-signal" href="#bench">Build the bench <span aria-hidden="true">↓</span></a>
-              <a class="button button-ghost" href="#assistant">Ask the assistant</a>
-            </div>
-            <dl class="hero-stats" aria-label="Current bench summary">
-              <div>
-                <dt>On the bench</dt>
-                <dd id="stat-chemicals">0</dd>
-              </div>
-              <div class="stat-danger">
-                <dt>Danger pairs</dt>
-                <dd id="stat-danger">0</dd>
-              </div>
-              <div class="stat-caution">
-                <dt>Caution pairs</dt>
-                <dd id="stat-caution">0</dd>
-              </div>
-            </dl>
-            <p class="hero-footnote">19 chemicals &middot; 16 encoded rules &middot; no AI key needed for the check</p>
+            <p class="meta-line">Open Agentic Web demo &middot; Lab safety desk</p>
+            <h1 id="hero-heading">Know what is on your bench before you mix it.</h1>
+            <p class="hero-lede">Add the chemicals you store to see which pairs conflict, where each belongs and what labels or demo pickup you need.</p>
+            <a class="button button-primary" href="#bench">Build the bench</a>
+            <p class="hero-note">Demo data: 19 chemicals and 16 encoded pairs. Not a replacement for supplier SDS documents or your EHS rules.</p>
           </div>
 
-          <div class="hero-stage" aria-hidden="true">
-            <div class="console-card">
-              <div class="console-bar">
-                <span class="console-dots"><i></i><i></i><i></i></span>
-                <span class="console-label">BS / reaction preview</span>
-                <span class="console-live"><i></i>live rules</span>
+          <div class="hero-preview">
+            <div class="hazard-frame" aria-labelledby="preview-label">
+              <div class="preview-head">
+                <span class="preview-mark" aria-hidden="true">!</span>
+                <span id="preview-label" class="preview-label">Reaction preview</span>
+                <code id="preview-rule" class="preview-rule">bleach-acid</code>
               </div>
-              <div class="console-visual">
-                <svg class="console-bloom" viewBox="0 0 560 460" preserveAspectRatio="xMidYMid slice">
-                  <defs>
-                    <radialGradient id="bs-g1" cx="30%" cy="30%" r="70%">
-                      <stop offset="0" stop-color="#b8e6d8"/>
-                      <stop offset="1" stop-color="#0f1c1a"/>
-                    </radialGradient>
-                    <radialGradient id="bs-g2" cx="70%" cy="70%" r="70%">
-                      <stop offset="0" stop-color="#e8c48a"/>
-                      <stop offset="1" stop-color="#122220"/>
-                    </radialGradient>
-                    <radialGradient id="bs-g3" cx="55%" cy="40%" r="60%">
-                      <stop offset="0" stop-color="#6aa79c"/>
-                      <stop offset="1" stop-color="#0a1413"/>
-                    </radialGradient>
-                    <filter id="bs-blur" x="-30%" y="-30%" width="160%" height="160%">
-                      <feGaussianBlur stdDeviation="26"/>
-                    </filter>
-                  </defs>
-                  <rect width="560" height="460" fill="#0c1716"/>
-                  <g filter="url(#bs-blur)">
-                    <ellipse cx="150" cy="130" rx="190" ry="140" fill="url(#bs-g1)" opacity=".55"/>
-                    <ellipse cx="420" cy="330" rx="230" ry="160" fill="url(#bs-g2)" opacity=".4"/>
-                    <ellipse cx="330" cy="160" rx="170" ry="120" fill="url(#bs-g3)" opacity=".85"/>
-                    <path d="M-40 300 C120 220 220 380 360 300 S560 180 640 250 L640 500 L-40 500 Z" fill="#b8e6d8" opacity=".22"/>
-                    <path d="M60 420 C160 320 250 360 330 250 S500 140 600 190" fill="none" stroke="#e8c48a" stroke-width="34" opacity=".22" stroke-linecap="round"/>
-                  </g>
-                  <g opacity=".35" stroke="#b8e6d8" stroke-width="1">
-                    <path d="M80 90 L80 370 M80 370 L200 410 M200 410 L360 350 M360 350 L470 390"/>
-                    <circle cx="80" cy="90" r="4" fill="#b8e6d8"/>
-                    <circle cx="200" cy="410" r="4" fill="#b8e6d8"/>
-                    <circle cx="360" cy="350" r="4" fill="#1a1a1a"/>
-                    <circle cx="470" cy="390" r="4" fill="#f2b544"/>
-                  </g>
-                </svg>
-                <div class="console-readout">
-                  <span class="console-kicker">Flagged pair / rule bleach-acid</span>
-                  <div class="console-formula">NaClO <span>&times;</span> HCl</div>
-                  <div class="console-risk">
-                    <span class="badge badge-danger">Danger</span>
-                    <span>Toxic chlorine gas</span>
-                  </div>
-                  <p class="console-note">Bleach plus acid releases chlorine gas. Store them apart and never combine their waste.</p>
-                </div>
+              <h2 id="preview-title" class="preview-title">Toxic chlorine gas</h2>
+              <p id="preview-pair" class="preview-pair">Bleach (sodium hypochlorite, 12%) + Hydrochloric acid (concentrated)</p>
+              <p id="preview-guidance" class="preview-guidance">Mixing hypochlorite bleach with an acid releases chlorine gas. Store them apart and never combine their waste.</p>
+              <div class="preview-meta">
+                <span id="preview-level" class="severity severity-danger">Danger</span>
+                <span id="preview-sources" class="preview-sources">Sources: NOAA CAMEO Chemicals; NIOSH Pocket Guide to Chemical Hazards</span>
               </div>
-              <div class="console-foot">
-                <span>Sources: CAMEO &middot; NIOSH</span>
-                <span class="console-code">BS-01 / preview</span>
-              </div>
-            </div>
-            <div class="hazard-tile">
-              <span class="hazard-tile-mark">!</span>
-              <span class="hazard-tile-text">Check before<br>you mix</span>
             </div>
           </div>
         </div>
       </section>
 
       <section id="bench" class="section" aria-labelledby="bench-heading">
-        <div class="chapter">
-          <div class="chapter-head">
-            <p class="eyebrow"><span class="chapter-num">01</span> Inventory &amp; check</p>
-            <h2 id="bench-heading">Build the bench, see the conflicts.</h2>
+        <div class="container">
+          <div class="section-head">
+            <h2 id="bench-heading">Bench</h2>
+            <p>Add or remove chemicals. Findings update from the same deterministic rule set; no AI key is needed for this part.</p>
           </div>
-          <p class="chapter-lede">Pick from 19 common lab and makerspace chemicals. Every add, remove or sample load re-runs the same deterministic rules. No AI key is needed for this part.</p>
-        </div>
 
-        <div class="workspace-grid">
-          <div class="panel inventory-panel">
-            <div class="panel-head">
-              <div>
-                <span class="panel-kicker">Bench</span>
+          <dl class="bench-stats" aria-label="Current bench summary">
+            <div>
+              <dt>Chemicals</dt>
+              <dd id="stat-chemicals">0</dd>
+            </div>
+            <div class="stat-danger">
+              <dt>Danger pairs</dt>
+              <dd id="stat-danger">0</dd>
+            </div>
+            <div class="stat-caution">
+              <dt>Caution pairs</dt>
+              <dd id="stat-caution">0</dd>
+            </div>
+          </dl>
+
+          <div class="bench-grid">
+            <div class="panel inventory-panel">
+              <div class="panel-head">
                 <h3>Inventory</h3>
+                <span id="bench-summary" class="panel-meta">&mdash;</span>
               </div>
-              <span id="bench-summary" class="panel-meta">&mdash;</span>
-            </div>
 
-            <div class="control-row">
-              <div class="select-wrap">
-                <label class="visually-hidden" for="chemical-select">Chemical to add</label>
+              <label class="field-label" for="chemical-select">Add a chemical</label>
+              <div class="control-row">
                 <select id="chemical-select"></select>
+                <button id="add-chemical" class="button button-primary" type="button">Add to bench</button>
               </div>
-              <button id="add-chemical" class="button button-primary" type="button">Add to bench</button>
+
+              <div class="preset-row">
+                <span class="field-label">Load a sample</span>
+                <div id="preset-chips" class="preset-chips" role="group" aria-label="Sample benches"></div>
+              </div>
+
+              <p id="bench-message" class="notice" role="status" aria-live="polite" hidden></p>
+              <ul id="inventory-list" class="inventory-list"></ul>
             </div>
 
-            <div class="preset-row">
-              <span class="preset-label">Or load a sample</span>
-              <div id="preset-chips" class="preset-chips" role="group" aria-label="Sample benches"></div>
-            </div>
-
-            <p id="bench-message" class="notice" role="status" aria-live="polite" hidden></p>
-            <ul id="inventory-list" class="inventory-list"></ul>
-          </div>
-
-          <div class="panel findings-panel">
-            <div class="panel-head">
-              <div>
-                <span class="panel-kicker">Deterministic check</span>
+            <div class="panel findings-panel">
+              <div class="panel-head">
                 <h3>Findings</h3>
+                <span id="risk-summary" class="panel-meta">&mdash;</span>
               </div>
-              <span id="risk-summary" class="panel-meta">&mdash;</span>
+              <div id="compatibility-panel" class="findings-list"></div>
+              <p class="disclaimer">Encoded segregation guidance for a teaching catalog. It is not a full risk assessment; check every SDS and your EHS rules.</p>
             </div>
-            <div id="compatibility-panel" class="risk-list"></div>
-            <p class="panel-disclaimer">Encoded segregation guidance for a teaching catalog. It is not a full risk assessment; check every SDS and your EHS rules.</p>
           </div>
         </div>
       </section>
 
-      <section id="plan" class="section section-dark plan-section" aria-labelledby="plan-heading">
-        <div class="section-inner">
-          <div class="chapter chapter-dark">
-            <div class="chapter-head">
-              <p class="eyebrow eyebrow-signal"><span class="chapter-num">02</span> Storage plan</p>
-              <h2 id="plan-heading">Put each chemical where it belongs.</h2>
-            </div>
-            <p class="chapter-lede">The same engine sorts the bench into separate cabinets and shelves, so incompatible chemicals never share a zone. Each card carries the sign and the rule of thumb for that group.</p>
+      <section id="plan" class="section section-alt" aria-labelledby="plan-heading">
+        <div class="container">
+          <div class="section-head">
+            <h2 id="plan-heading">Storage plan</h2>
+            <p>The same engine sorts the bench into separate cabinets and shelves so incompatible chemicals do not share a compartment.</p>
           </div>
-          <div id="zone-grid" class="zone-grid"></div>
+          <div class="cabinet">
+            <div class="cabinet-bar">
+              <span>Chemical storage cabinet</span>
+              <span class="cabinet-code">Encoded layout guide</span>
+            </div>
+            <div id="zone-grid" class="cabinet-grid"></div>
+          </div>
         </div>
       </section>
 
       <section id="labels" class="section" aria-labelledby="labels-heading">
-        <div class="chapter chapter-row">
-          <div class="chapter-head">
-            <p class="eyebrow"><span class="chapter-num">03</span> Storage labels</p>
-            <h2 id="labels-heading">A printable label for every container.</h2>
+        <div class="container">
+          <div class="section-head section-head-row">
+            <div>
+              <h2 id="labels-heading">Labels</h2>
+              <p>Printable container labels at a 7:5 sticker proportion. Inventory changes clear old labels so nothing out of date gets printed.</p>
+            </div>
+            <div class="label-actions">
+              <span id="label-count" class="panel-meta">No labels generated yet</span>
+              <div class="button-row">
+                <button id="generate-labels" class="button button-primary" type="button">Generate labels</button>
+                <button id="print-labels" class="button button-secondary" type="button" disabled>Print sheet</button>
+              </div>
+            </div>
           </div>
-          <p class="chapter-lede chapter-lede-right">Labels show the chemical, its storage group, its zone and its main hazard. Inventory changes clear old labels so nothing out of date gets printed.</p>
+          <div id="label-panel" class="label-grid"></div>
+          <p class="fine-print">Print at 100% scale on label stock. Demo labels only: check every label against the supplier label and your institution's EHS rules before using it on a container.</p>
         </div>
-        <div class="label-toolbar">
-          <span id="label-count" class="panel-meta">No labels generated yet</span>
-          <div class="button-row">
-            <button id="generate-labels" class="button button-primary" type="button">Generate labels</button>
-            <button id="print-labels" class="button button-secondary" type="button" disabled>Print sheet</button>
-          </div>
-        </div>
-        <div id="label-panel" class="label-grid"></div>
-        <p class="fine-print">Demo labels only. Check every label against the supplier label and your institution's EHS rules before using it on a container.</p>
       </section>
 
-      <section id="pickup" class="section section-dark pickup-section" aria-labelledby="pickup-heading">
-        <div class="section-inner pickup-grid">
+      <section id="pickup" class="section section-alt" aria-labelledby="pickup-heading">
+        <div class="container pickup-grid">
           <div class="pickup-copy">
-            <p class="eyebrow eyebrow-signal"><span class="chapter-num">04</span> Partner site &middot; two origins</p>
-            <h2 id="pickup-heading">Hand waste pickup to <em>Harbor EHS.</em></h2>
-            <p class="pickup-intro">BenchShield does not arrange disposal itself. Its assistant can ask <strong>Harbor EHS Pickup</strong>, a separate agentic website with its own network and booking window, what it accepts and when it can collect.</p>
+            <h2 id="pickup-heading">Waste pickup</h2>
+            <p class="pickup-intro">BenchShield can ask <strong>Harbor EHS Pickup</strong>, a separate agentic website, for a demo waste pickup after you approve the contact.</p>
+
             <ol class="steps">
               <li>
-                <span class="step-num" aria-hidden="true">01</span>
-                <div><strong>Ask the assistant.</strong> It reads this bench, turns chemicals into waste streams and checks that you know how many containers and litres you have.</div>
+                <span class="step-num" aria-hidden="true">1</span>
+                <div><strong>Ask the assistant.</strong> It reads the bench, turns chemicals into waste streams and asks you for the container count and total litres.</div>
               </li>
               <li>
-                <span class="step-num" aria-hidden="true">02</span>
-                <div><strong>Approve the consent card.</strong> No request reaches Harbor EHS before you allow it. The card names the site, the host and the first 140 characters of the request. The full request text is sent to the partner, so the assistant is told to keep it under 140 characters and never include personal details.</div>
+                <span class="step-num" aria-hidden="true">2</span>
+                <div><strong>Approve the consent card.</strong> The card names Harbor EHS Pickup, its host and the first 140 characters of the request. Nothing is sent before you allow it.</div>
               </li>
               <li>
-                <span class="step-num" aria-hidden="true">03</span>
-                <div><strong>Confirm in Harbor EHS's window.</strong> Click Open, check the streams, containers, litres and window, then type your own name, email and room. That window, not the chat, is where the request is made. It closes as soon as you confirm, and the chat shows your demo reference and summary.</div>
+                <span class="step-num" aria-hidden="true">3</span>
+                <div><strong>Confirm in Harbor EHS Pickup's own window.</strong> Click Open, check the streams, containers, litres and window, then type your name, email and room. The window closes and the chat shows the demo reference.</div>
               </li>
             </ol>
-            <p class="pickup-note">The assistant is instructed to send only a short text request naming stream ids, container count, total litres and a pickup window id. The runtime sends that request text without filtering it, so read it on the consent card. Your name, email and room are typed only in the partner's window and are not returned to this page or the model. Complete the Open prompt and form promptly: the chat's 90-second turn budget keeps running while they are open. Everything on the partner side is demo data; no real pickup is scheduled.</p>
+
+            <div class="disclosure-box">
+              <h3>What is sent where</h3>
+              <ul>
+                <li><strong>To the partner:</strong> a short request text naming stream ids, container count, total litres and a pickup window id. Request text is <strong>not filtered</strong>; read it on the consent card. The assistant is told to keep it under 140 characters and never include personal details.</li>
+                <li><strong>To your LLM provider:</strong> your chat messages, the bench data the assistant reads, and any consent or tool results the turn needs. Your API key is sent only to the provider you choose.</li>
+                <li><strong>Typed only in the partner's window:</strong> your name, email and room. They are not returned to this page or the assistant.</li>
+                <li><strong>Demo:</strong> Harbor EHS Pickup is fictional. No real pickup is scheduled, no fee is charged and no email is sent.</li>
+              </ul>
+            </div>
+
+            <details class="pickup-details">
+              <summary>Timing and limits</summary>
+              <p>The calling chat has a 90-second turn budget. Only the consent card pauses it; the Open prompt and time spent in the partner window count against it, so complete the pickup promptly. If the turn times out after you confirm, nothing durable was recorded. Each message can call a partner network once. The window closes as soon as you confirm or cancel.</p>
+            </details>
           </div>
 
-          <aside class="partner-card">
-            <div class="partner-card-head">
-              <span class="badge badge-signal">Agentic peer</span>
-              <span class="partner-card-code">02 / HARBOR EHS</span>
+          <aside class="partner-panel" aria-labelledby="partner-title">
+            <div class="partner-panel-head">
+              <h3 id="partner-title">Harbor EHS Pickup</h3>
+              <span class="panel-tag">Demo partner</span>
             </div>
-            <h3>Harbor EHS Pickup</h3>
-            <p class="partner-host">Hosted on another origin <code id="partner-host">localhost:8081</code></p>
+            <p class="partner-host">Host: <code id="partner-host">Partner site</code></p>
+            <p class="partner-desc">A separate static site on another origin. It shares accepted waste streams and pickup windows as read-only actions, and opens its own window for the one irreversible write, <code>request_pickup</code>.</p>
             <ul class="partner-facts">
-              <li><span>Reads</span><span class="fact-text">Accepted waste streams and upcoming pickup windows</span></li>
-              <li><span>Write</span><span class="fact-text">One irreversible <code>request_pickup</code> that opens its own window</span></li>
-              <li><span>Open</span><span class="fact-text">BenchShield's public catalog and compatibility check are callable by any agent site</span></li>
+              <li><span>When called, it runs in this browser on your model and key.</span></li>
+              <li><span>It never receives your API key, chat history or bench inventory.</span></li>
+              <li><span>Its bridge shares only with this configured BenchShield origin.</span></li>
             </ul>
-            <a id="partner-link" class="button button-copper button-block" href="http://localhost:8081/">Open Harbor EHS Pickup <span aria-hidden="true">↗</span></a>
-            <p class="partner-foot">Fictional desk &middot; demo data only</p>
+            <a id="partner-link" class="button button-secondary" href="http://localhost:8081/">Open Harbor EHS Pickup</a>
+            <p class="demo-note">Demo data only. BenchShield's public catalog and compatibility check are callable by other agentic sites through its own bridge.</p>
           </aside>
         </div>
       </section>
 
-      <section id="sources" class="section sources-section" aria-labelledby="sources-heading">
-        <div class="chapter">
-          <div class="chapter-head">
-            <p class="eyebrow">Sources &amp; limits</p>
-            <h2 id="sources-heading">Built to be checked.</h2>
+      <section id="sources" class="section" aria-labelledby="sources-heading">
+        <div class="container">
+          <div class="section-head">
+            <h2 id="sources-heading">Sources and limits</h2>
+            <p>BenchShield encodes well-known segregation guidance for a small teaching catalog. It does not replace supplier SDS documents, a risk assessment, or emergency advice. If someone is exposed or a mixture releases gas, leave the area, call emergency services and contact your local poison control centre.</p>
           </div>
-          <p class="chapter-lede">BenchShield encodes well-known segregation guidance for a small teaching catalog. It does not replace supplier SDS documents, a risk assessment, or emergency advice. If someone is exposed or a mixture releases gas, leave the area, call emergency services and contact your local poison control centre.</p>
+          <ul class="source-list">
+            <li><a href="https://www.osha.gov/hazcom" rel="noopener">OSHA Hazard Communication Standard</a> <span>GHS hazard classes, labels and safety data sheets.</span></li>
+            <li><a href="https://www.cdc.gov/niosh/npg/" rel="noopener">NIOSH Pocket Guide to Chemical Hazards</a> <span>Exposure limits and hazard summaries.</span></li>
+            <li><a href="https://cameochemicals.noaa.gov/" rel="noopener">NOAA CAMEO Chemicals</a> <span>Reactivity and hazardous mixing guidance.</span></li>
+            <li><a href="https://pubchem.ncbi.nlm.nih.gov/" rel="noopener">PubChem</a> <span>Compound identities, formulas and safety links.</span></li>
+          </ul>
+          <p class="fine-print">Demo site: inventories live only in this browser tab and are not saved. The rules cover the 19 catalog chemicals and 16 pairs in <code>js/compatibility.js</code>.</p>
         </div>
-        <div class="source-list">
-          <a class="source-row" href="https://www.osha.gov/hazcom" rel="noopener">
-            <span class="source-tag">OSHA</span>
-            <span class="source-title">Hazard Communication Standard</span>
-            <span class="source-desc">GHS hazard classes, labels and safety data sheets.</span>
-            <span class="source-arrow" aria-hidden="true">↗</span>
-          </a>
-          <a class="source-row" href="https://www.cdc.gov/niosh/npg/" rel="noopener">
-            <span class="source-tag">NIOSH</span>
-            <span class="source-title">Pocket Guide to Chemical Hazards</span>
-            <span class="source-desc">Exposure limits and hazard summaries.</span>
-            <span class="source-arrow" aria-hidden="true">↗</span>
-          </a>
-          <a class="source-row" href="https://cameochemicals.noaa.gov/" rel="noopener">
-            <span class="source-tag">NOAA</span>
-            <span class="source-title">CAMEO Chemicals</span>
-            <span class="source-desc">Reactivity and hazardous mixing guidance.</span>
-            <span class="source-arrow" aria-hidden="true">↗</span>
-          </a>
-          <a class="source-row" href="https://pubchem.ncbi.nlm.nih.gov/" rel="noopener">
-            <span class="source-tag">NIH</span>
-            <span class="source-title">PubChem</span>
-            <span class="source-desc">Compound identities, formulas and safety links.</span>
-            <span class="source-arrow" aria-hidden="true">↗</span>
-          </a>
-        </div>
-        <p class="fine-print">Demo site. Inventories live only in this browser tab and are not saved. The compatibility rules cover the 19 catalog chemicals and the 16 pairs listed in <code>js/compatibility.js</code>.</p>
       </section>
 
-      <section id="assistant" class="section assistant-section" aria-labelledby="assistant-heading">
-        <div class="section-inner">
-          <div class="chapter chapter-row">
-            <div class="chapter-head">
-              <p class="eyebrow"><span class="chapter-num">05</span> Assistant</p>
-              <h2 id="assistant-heading">Ask the bench.</h2>
+      <section id="assistant" class="section section-alt" aria-labelledby="assistant-heading">
+        <div class="container">
+          <div class="section-head">
+            <h2 id="assistant-heading">Assistant</h2>
+            <p>Ask what conflicts on this bench, add or remove a chemical, generate labels or request a demo pickup from Harbor EHS Pickup. It runs in your browser on the model and key you choose.</p>
+          </div>
+
+          <div class="assistant-layout">
+            <div class="assistant-help">
+              <h3>Before you ask</h3>
+              <dl class="state-list">
+                <div>
+                  <dt>Setup</dt>
+                  <dd>In AI model settings, connect Otari or OpenRouter, or paste a key for an OpenAI-compatible provider that allows browser requests. The key stays in this browser and is sent only to that provider.</dd>
+                </div>
+                <div>
+                  <dt>Conversation</dt>
+                  <dd>The assistant reads the bench through site actions. Changes appear on this page, and anything that cannot be undone asks for your confirmation first.</dd>
+                </div>
+                <div>
+                  <dt>Errors</dt>
+                  <dd>If no key is set, the chat asks for one. Refusals show the site's reason and change nothing. Declining a consent card sends no request to the partner.</dd>
+                </div>
+              </dl>
+              <p class="assistant-note">Your messages and the bench data the assistant reads go to the LLM provider you choose in the settings below. The key is never sent to a partner site.</p>
+              <p id="assistant-status" role="status">Connecting the assistant&hellip; If this message stays, the assistant could not load. You can still use the bench, plan and labels directly.</p>
             </div>
-            <p class="chapter-lede chapter-lede-right">The assistant runs in your browser on the model and key you choose. It reads the live bench through site actions.</p>
-          </div>
 
-          <div class="prompt-row" role="group" aria-label="Example questions">
-            <span class="prompt-label">Try asking</span>
-            <button class="prompt-chip" type="button" data-prompt="What conflicts on this bench, and how should I store these chemicals?">What conflicts on this bench?</button>
-            <button class="prompt-chip" type="button" data-prompt="Schedule a demo waste pickup with Harbor EHS Pickup for 4 containers and 10 litres.">Request a demo pickup</button>
-            <button class="prompt-chip" type="button" data-prompt="Generate storage labels for the bench.">Generate storage labels</button>
-          </div>
-
-          <div class="assistant-frame">
-            <p class="assistant-intro">Ask what conflicts on this bench, add or remove a chemical, generate labels, or request a demo pickup from Harbor EHS Pickup.</p>
-            <p class="assistant-note">Your messages and the bench data the assistant reads go to the LLM provider you choose in the settings below. The key stays in this browser and is sent only to that provider. Anything that cannot be undone is confirmed by you before it happens.</p>
-            <p id="assistant-status" role="status">Connecting the assistant&hellip; If this message stays, the assistant could not load. You can still use the bench, plan and labels directly.</p>
-            <div id="agent-app">
-              <div data-ns-slot="header"></div>
-              <div class="assistant-panels">
-                <div data-ns-slot="chat"></div>
-                <div data-ns-slot="agents"></div>
+            <div class="assistant-panel">
+              <div class="prompt-row" role="group" aria-label="Example questions">
+                <span class="prompt-label">Example questions</span>
+                <button class="prompt-chip" type="button" data-prompt="What conflicts on this bench, and how should I store these chemicals?">What conflicts on this bench?</button>
+                <button class="prompt-chip" type="button" data-prompt="Schedule a demo waste pickup with Harbor EHS Pickup for 4 containers and 10 litres.">Request a demo pickup</button>
+                <button class="prompt-chip" type="button" data-prompt="Generate storage labels for the bench.">Generate storage labels</button>
               </div>
-              <div data-ns-slot="settings"></div>
+              <div id="agent-app">
+                <div data-ns-slot="header"></div>
+                <div class="assistant-panels">
+                  <div data-ns-slot="chat"></div>
+                  <div data-ns-slot="agents"></div>
+                </div>
+                <div data-ns-slot="settings"></div>
+              </div>
             </div>
           </div>
         </div>
@@ -319,18 +274,17 @@
     </main>
 
     <footer class="site-footer">
-      <div class="footer-brand">
-        <span class="brand-mark brand-mark-small" aria-hidden="true">BS</span>
-        <div>
+      <div class="container footer-inner">
+        <div class="footer-brand">
           <strong>BenchShield</strong>
-          <span>Open Agentic Web demo &middot; caller site</span>
+          <span>Open Agentic Web demo &middot; Lab safety desk</span>
         </div>
-      </div>
-      <p class="footer-meta">Network <code>benchshield_desk</code> &middot; demo data only, not for regulated or emergency use.</p>
-      <div class="footer-links">
-        <a href="#bench">Bench</a>
-        <a href="#assistant">Assistant</a>
-        <a href="#sources">Sources</a>
+        <p class="footer-meta">Network <code>benchshield_desk</code> &middot; Demo data only; not for regulated or emergency use.</p>
+        <div class="footer-links">
+          <a href="#bench">Bench</a>
+          <a href="#plan">Plan</a>
+          <a href="#assistant">Assistant</a>
+        </div>
       </div>
     </footer>
   </body>

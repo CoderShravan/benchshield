@@ -53,6 +53,12 @@ class BenchPage {
     "label-count",
     "partner-link",
     "partner-host",
+    "preview-rule",
+    "preview-title",
+    "preview-pair",
+    "preview-guidance",
+    "preview-level",
+    "preview-sources",
   ];
 
   /**
@@ -240,10 +246,51 @@ class BenchPage {
       : counts.flaggedPairs === 0
         ? "No flagged pairs"
         : `${counts.danger} danger \u00b7 ${counts.caution} caution`;
+    this.renderPreview(state);
     this.renderInventory(state.inventory);
     this.renderRisks(state);
     this.renderZones(state.analysis.zones);
     this.renderLabels(state.labels, state.inventory.length);
+  }
+
+  /**
+   * Show the first finding (danger before caution) in the hero preview inside the
+   * hazard label frame, or a plain empty/no-finding state that never calls a bench safe.
+   *
+   * :param state: The store snapshot.
+   */
+  renderPreview(state) {
+    const panel = this.el["preview-title"];
+    const top = state.analysis.pairs[0];
+    if (state.inventory.length === 0) {
+      this.el["preview-rule"].textContent = "preview";
+      this.el["preview-title"].textContent = "No chemicals on the bench";
+      this.el["preview-pair"].textContent = "Add chemicals to see interactions.";
+      this.el["preview-guidance"].textContent = "The first flagged pair for the current bench appears here as you add chemicals.";
+      this.el["preview-level"].textContent = "Preview";
+      this.el["preview-level"].className = "severity severity-neutral";
+      this.el["preview-sources"].textContent = "Encoded rules for 19 chemicals";
+      return;
+    }
+    if (!top) {
+      this.el["preview-rule"].textContent = "no rule";
+      this.el["preview-title"].textContent = "No flagged pair in this set";
+      this.el["preview-pair"].textContent = "None of the encoded rules matched.";
+      this.el["preview-guidance"].textContent = "This does not mean the bench is safe. Check every SDS and your EHS rules.";
+      this.el["preview-level"].textContent = "None flagged";
+      this.el["preview-level"].className = "severity severity-neutral";
+      this.el["preview-sources"].textContent = "Encoded rules only; not a full risk assessment";
+      return;
+    }
+    const titles = new Map(SOURCES.map((source) => [source.id, source.title]));
+    this.el["preview-rule"].textContent = top.code;
+    this.el["preview-title"].textContent = top.title;
+    this.el["preview-pair"].textContent = `${top.a.name} + ${top.b.name}`;
+    this.el["preview-guidance"].textContent = top.guidance;
+    this.el["preview-level"].textContent = top.level === "danger" ? "Danger" : "Caution";
+    this.el["preview-level"].className = `severity severity-${top.level}`;
+    this.el["preview-sources"].textContent = `Sources: ${top.sourceIds.map((id) => titles.get(id) || id).join("; ")}`;
+    panel.dataset.level = top.level;
   }
 
   /**
@@ -261,7 +308,7 @@ class BenchPage {
       );
       return;
     }
-    const rows = inventory.map((chemical, index) => {
+    const rows = inventory.map((chemical) => {
       const remove = make(this.doc, "button", {
         class: "button button-quiet",
         type: "button",
@@ -270,7 +317,6 @@ class BenchPage {
         onclick: () => this.removeChemical(chemical.id),
       });
       return make(this.doc, "li", { class: "chem-row" }, [
-        make(this.doc, "span", { class: "chem-index", text: String(index + 1).padStart(2, "0") }),
         make(this.doc, "div", { class: "chem-info" }, [
           make(this.doc, "div", { class: "chem-main" }, [
             make(this.doc, "span", { class: "chem-name", text: chemical.name }),
@@ -315,19 +361,28 @@ class BenchPage {
       return;
     }
     const sourceTitles = new Map(SOURCES.map((source) => [source.id, source.title]));
-    const rows = pairs.map((pair, index) => {
-      const sources = pair.sourceIds.map((id) => sourceTitles.get(id) || id).join(" \u00b7 ");
+    const rows = pairs.map((pair) => {
+      const sources = pair.sourceIds.map((id) => sourceTitles.get(id) || id).join("; ");
+      const icon = pair.level === "danger"
+        ? make(this.doc, "svg", { class: "finding-icon", viewBox: "0 0 20 20", "aria-hidden": "true", focusable: "false" }, [
+          make(this.doc, "path", { d: "M6 1h8l5 5v8l-5 5H6l-5-5V6z", fill: "currentColor" }),
+          make(this.doc, "path", { d: "M10 5v6", fill: "none", stroke: "#fff", "stroke-width": "2", "stroke-linecap": "round" }),
+          make(this.doc, "circle", { cx: "10", cy: "14", r: "1.2", fill: "#fff" }),
+        ])
+        : make(this.doc, "svg", { class: "finding-icon", viewBox: "0 0 20 20", "aria-hidden": "true", focusable: "false" }, [
+          make(this.doc, "path", { d: "M10 1.5 19 18H1z", fill: "currentColor" }),
+          make(this.doc, "path", { d: "M10 7v5", fill: "none", stroke: "#fff", "stroke-width": "2", "stroke-linecap": "round" }),
+          make(this.doc, "circle", { cx: "10", cy: "15", r: "1.1", fill: "#fff" }),
+        ]);
       return make(this.doc, "article", { class: `risk-row risk-${pair.level}` }, [
-        make(this.doc, "span", { class: "risk-index", text: String(index + 1).padStart(2, "0") }),
-        make(this.doc, "div", { class: "risk-body" }, [
-          make(this.doc, "div", { class: "risk-head" }, [
-            make(this.doc, "span", { class: `risk-badge risk-badge-${pair.level}`, text: pair.level === "danger" ? "Danger" : "Caution" }),
-            make(this.doc, "h3", { class: "risk-title", text: pair.title }),
-          ]),
-          make(this.doc, "p", { class: "risk-pair", text: `${pair.a.name}  \u00d7  ${pair.b.name}` }),
-          make(this.doc, "p", { class: "risk-guidance", text: pair.guidance }),
-          make(this.doc, "p", { class: "risk-source", text: `Sources: ${sources}` }),
+        make(this.doc, "div", { class: "risk-head" }, [
+          icon,
+          make(this.doc, "span", { class: `risk-badge risk-badge-${pair.level}`, text: pair.level === "danger" ? "Danger" : "Caution" }),
+          make(this.doc, "h3", { class: "risk-title", text: pair.title }),
         ]),
+        make(this.doc, "p", { class: "risk-pair", text: `${pair.a.name} + ${pair.b.name}` }),
+        make(this.doc, "p", { class: "risk-guidance", text: pair.guidance }),
+        make(this.doc, "p", { class: "risk-source", text: `Sources: ${sources}` }),
       ]);
     });
     panel.replaceChildren(...rows);
@@ -348,12 +403,11 @@ class BenchPage {
       );
       return;
     }
-    const cards = zones.map((zone, index) => {
+    const cards = zones.map((zone) => {
       const items = zone.chemicalNames.map((name) => make(this.doc, "li", { text: name }));
       return make(this.doc, "article", { class: `zone-card tone-${zone.tone}` }, [
         make(this.doc, "div", { class: "zone-top" }, [
           make(this.doc, "span", { class: "zone-sign", text: zone.sign }),
-          make(this.doc, "span", { class: "zone-index", text: String(index + 1).padStart(2, "0") }),
         ]),
         make(this.doc, "h3", { class: "zone-name", text: zone.name }),
         make(this.doc, "p", { class: "zone-guidance", text: zone.guidance }),

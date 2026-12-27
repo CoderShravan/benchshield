@@ -34,6 +34,7 @@ export class AssistantMount {
       AssistantMount.defaultConsent = booted.engine.onConsent;
       booted.engine.onConsent = AssistantMount.consent;
       AssistantMount.bindPrompts();
+      AssistantMount.accessibleConversation();
       const needsKey = AssistantMount.needsKey(booted.engine);
       status.textContent = needsKey
         ? "Assistant needs your AI provider key. Add it in AI model settings below, or use the bench panels without a key."
@@ -77,6 +78,17 @@ export class AssistantMount {
         input.dispatchEvent(new Event("input", { bubbles: true }));
         input.focus();
       });
+    }
+  }
+
+  /**
+   * Make the runtime's scrollable conversation log keyboard-focusable (WCAG 2.1.1).
+   */
+  static accessibleConversation() {
+    const log = document.querySelector("#ns-msgs");
+    if (log) {
+      log.setAttribute("tabindex", "0");
+      log.setAttribute("aria-label", "Conversation");
     }
   }
 

@@ -4,11 +4,13 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Harbor EHS Pickup is a demo agentic partner site: accepted waste streams, upcoming demo pickup windows and a pickup window that BenchShield can request with the visitor's confirmation.">
+    <meta name="theme-color" content="#F4F3EE">
     <title>Harbor EHS Pickup - demo waste pickup partner</title>
     <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <link rel="preload" href="fonts/instrument-serif-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="fonts/instrument-serif-400-italic.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="fonts/manrope-400-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/barlow-semi-condensed-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/barlow-semi-condensed-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/ibm-plex-sans-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/ibm-plex-sans-500-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="styles.css">
     <script type="module" src="js/app.js"></script>
     <script type="module" src="site.js"></script>
@@ -17,190 +19,178 @@
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site-header">
-      <a class="brand" href="#top" aria-label="Harbor EHS Pickup home">
-        <span class="brand-mark" aria-hidden="true">EHS</span>
-        <span class="brand-name">Harbor EHS Pickup</span>
-      </a>
-      <nav aria-label="Main navigation">
-        <a href="#streams">Streams</a>
-        <a href="#windows">Windows</a>
-        <a href="#how">How it links</a>
-        <a href="#assistant">Assistant</a>
-      </nav>
-      <a class="header-cta" href="#assistant">Ask the desk <span aria-hidden="true">↓</span></a>
+      <div class="container header-inner">
+        <a class="wordmark" href="#top">Harbor EHS Pickup</a>
+        <nav aria-label="Main navigation">
+          <a href="#streams">Streams</a>
+          <a href="#windows">Windows</a>
+          <a href="#how">How it links</a>
+          <a href="#limits">Limits</a>
+        </nav>
+        <a class="header-action" href="#assistant">Ask the desk</a>
+      </div>
     </header>
 
     <main id="main">
       <section class="hero" id="top" aria-labelledby="hero-heading">
-        <div class="hero-inner">
+        <div class="container hero-grid">
           <div class="hero-copy">
-            <p class="eyebrow eyebrow-signal">Partner agentic site <span class="dot" aria-hidden="true"></span> Marrow Point demo desk</p>
-            <h1 id="hero-heading">Waste pickup, <em>sorted</em> before the dock.</h1>
-            <p class="lede">Harbor EHS Pickup is the peer site in the BenchShield demo. It publishes what it accepts and when it collects, shares those facts through an action bridge, and opens its own confirmation window when a partner's assistant asks for a pickup.</p>
-            <div class="hero-actions">
-              <a class="button button-sage" href="#streams">See accepted streams <span aria-hidden="true">↓</span></a>
-              <a class="button button-ghost" href="#how">How the link works</a>
+            <p class="meta-line">Open Agentic Web demo &middot; Partner waste desk</p>
+            <h1 id="hero-heading">Waste pickup, sorted before the dock.</h1>
+            <p class="hero-lede">Harbor EHS Pickup is the demo partner site for BenchShield: it lists what it accepts and when it collects, and opens its own window when a partner's assistant requests a pickup.</p>
+            <a class="button button-primary" href="#streams">See accepted streams</a>
+            <p class="hero-note">Fictional demo desk with fictional pickup data. No real collection, payment or email is involved.</p>
+          </div>
+
+          <aside class="window-pass" aria-labelledby="next-window-title">
+            <div class="pass-head">
+              <h2 id="next-window-title">Next demo pickup window</h2>
+              <span class="pass-live">Live from today's date</span>
             </div>
-            <dl class="hero-stats" aria-label="Desk summary">
-              <div>
-                <dt>Accepted streams</dt>
-                <dd id="stream-count">0</dd>
-              </div>
-              <div>
-                <dt>Upcoming windows</dt>
-                <dd id="window-count">0</dd>
-              </div>
-              <div class="stat-accent">
-                <dt>Shared writes</dt>
-                <dd>1</dd>
-              </div>
-            </dl>
-            <p class="hero-footnote">Demo data only &middot; 4 L per container &middot; no real collection or payment</p>
-          </div>
-
-          <div class="hero-stage">
-            <aside class="window-pass" aria-label="Next demo pickup window">
-              <div class="pass-head">
-                <span class="pass-kicker">Next demo window</span>
-                <span class="pass-live"><i></i>live</span>
-              </div>
-              <div class="pass-body">
-                <span class="pass-day" id="next-window-day">&mdash;</span>
-                <span class="pass-date" id="next-window-date">&mdash;</span>
-                <span class="pass-time" id="next-window-time">09:00-12:00</span>
-                <p class="pass-location" id="next-window-location">Marrow Point Makerspace, Loading Dock B</p>
-              </div>
-              <div class="pass-tear" aria-hidden="true"></div>
-              <div class="pass-foot">
-                <span id="next-window-slots">&mdash;</span>
-                <span class="pass-code">DEMO / EHS</span>
-              </div>
-              <div class="pass-stamp" aria-hidden="true">Demo<br>only</div>
-            </aside>
-          </div>
-        </div>
-      </section>
-
-      <section id="streams" class="section" aria-labelledby="streams-heading">
-        <div class="chapter">
-          <div class="chapter-head">
-            <p class="eyebrow"><span class="chapter-num">01</span> Accepted streams</p>
-            <h2 id="streams-heading">What the demo desk accepts.</h2>
-          </div>
-          <p class="chapter-lede">Each stream keeps its own container rule and keep-separate notes. Streams are never combined into one container, and the standard pickup has a hard limit of 4 litres per container.</p>
-        </div>
-        <div id="stream-list" class="stream-list"></div>
-        <p class="fine-print">Demo data only. Real waste classification follows your local regulations and your institution's EHS office.</p>
-      </section>
-
-      <section id="windows" class="section section-tint" aria-labelledby="windows-heading">
-        <div class="chapter">
-          <div class="chapter-head">
-            <p class="eyebrow"><span class="chapter-num">02</span> Pickup windows</p>
-            <h2 id="windows-heading">The next four collection windows.</h2>
-          </div>
-          <p class="chapter-lede">Windows are worked out from today's date in the visitor's browser: the next four Tuesdays and Thursdays, 09:00&ndash;12:00, at the Marrow Point Makerspace loading dock. Open slots are simulated.</p>
-        </div>
-        <div id="window-list" class="window-grid"></div>
-      </section>
-
-      <section id="how" class="section section-dark how-section" aria-labelledby="how-heading">
-        <div class="section-inner how-grid">
-          <div>
-            <p class="eyebrow eyebrow-signal"><span class="chapter-num">03</span> Partner link</p>
-            <h2 id="how-heading">How BenchShield works with this site.</h2>
-            <ol class="steps">
-              <li>
-                <span class="step-num" aria-hidden="true">01</span>
-                <div><strong>BenchShield's assistant asks first.</strong> Its visitor approves a consent card that names this site, this host and the first 140 characters of the request; the full request text is sent. Nothing is fetched before that.</div>
-              </li>
-              <li>
-                <span class="step-num" aria-hidden="true">02</span>
-                <div><strong>Our network runs in their browser.</strong> It uses the visitor's model and key, never ours, and reaches only the reads this bridge shares with BenchShield: accepted streams and pickup windows.</div>
-              </li>
-              <li>
-                <span class="step-num" aria-hidden="true">03</span>
-                <div><strong>The pickup is confirmed here, on our origin.</strong> After the visitor clicks Open, a window on Harbor EHS Pickup shows the streams, container count, litres and window. They type their own name, email and room and confirm. The window closes and the chat gets only a demo reference and summary.</div>
-              </li>
-            </ol>
-            <p class="dark-note">This demo partner cannot see the caller's chat, key, bench inventory or visitor details. No real collection, payment or email happens. Everything resets when the window closes. The calling chat's 90-second turn budget keeps running through the Open prompt and the form; only the consent card pauses it, so complete the pickup promptly.</p>
-          </div>
-          <aside class="caller-card">
-            <div class="caller-card-head">
-              <span class="badge badge-sage">Caller site</span>
-              <span class="caller-card-code">01 / BENCHSHIELD</span>
+            <div class="pass-body">
+              <span class="pass-day" id="next-window-day">&mdash;</span>
+              <span class="pass-date" id="next-window-date">&mdash;</span>
+              <span class="pass-time" id="next-window-time">09:00-12:00</span>
+              <p class="pass-location" id="next-window-location">Marrow Point Makerspace, Loading Dock B</p>
             </div>
-            <h3>BenchShield</h3>
-            <p class="caller-host">Reached from another origin <code id="caller-host">127.0.0.1:8080</code></p>
-            <ul class="caller-facts">
-              <li><span>Open</span><span class="fact-text">Network <code>benchshield_desk</code> publishes a public catalog and deterministic compatibility check through its bridge</span></li>
-              <li><span>Shared</span><span class="fact-text">Any agentic site can call those BenchShield reads; this partner shares only with the configured BenchShield origin</span></li>
-              <li><span>Confirm</span><span class="fact-text">The only write here is <code>request_pickup</code>, confirmed in this site's own window</span></li>
-            </ul>
-            <a id="caller-link" class="button button-copper button-block" href="http://127.0.0.1:8080/">Open BenchShield <span aria-hidden="true">↗</span></a>
-            <p class="caller-card-foot">Caller site &middot; BenchShield</p>
+            <div class="pass-foot">
+              <span id="next-window-slots">&mdash;</span>
+              <span class="pass-code">Demo schedule</span>
+            </div>
           </aside>
         </div>
       </section>
 
-      <section id="limits" class="section sources-section" aria-labelledby="limits-heading">
-        <div class="chapter">
-          <div class="chapter-head">
-            <p class="eyebrow">Demo terms &amp; limits</p>
-            <h2 id="limits-heading">A realistic flow, with honest edges.</h2>
+      <section id="streams" class="section" aria-labelledby="streams-heading">
+        <div class="container">
+          <div class="section-head">
+            <h2 id="streams-heading">Accepted streams</h2>
+            <p>Each stream keeps its own container rule and keep-separate notes. Streams are never combined into one container, and the standard demo pickup allows at most 4 litres per container. <span class="section-meta"><span id="stream-count">0</span> accepted streams</span></p>
           </div>
-          <p class="chapter-lede">Harbor EHS Pickup is a static demo with no server. A request lives only in its confirmation window, references are simulated, and water-reactive metals, unknown chemicals and streams not listed are refused with a clear reason. If there is a real spill or exposure, leave the area, call emergency services and contact your local poison control centre.</p>
-        </div>
-        <div class="source-list">
-          <a class="source-row" href="https://www.osha.gov/hazcom" rel="noopener">
-            <span class="source-tag">OSHA</span>
-            <span class="source-title">Hazard Communication Standard</span>
-            <span class="source-desc">Hazard classes, labels and safety data sheets.</span>
-            <span class="source-arrow" aria-hidden="true">↗</span>
-          </a>
-          <a class="source-row" href="https://cameochemicals.noaa.gov/" rel="noopener">
-            <span class="source-tag">NOAA</span>
-            <span class="source-title">CAMEO Chemicals</span>
-            <span class="source-desc">Reactivity and hazardous mixing guidance.</span>
-            <span class="source-arrow" aria-hidden="true">↗</span>
-          </a>
-          <a class="source-row" href="https://www.cdc.gov/niosh/npg/" rel="noopener">
-            <span class="source-tag">NIOSH</span>
-            <span class="source-title">Pocket Guide to Chemical Hazards</span>
-            <span class="source-desc">Exposure limits and hazard summaries.</span>
-            <span class="source-arrow" aria-hidden="true">↗</span>
-          </a>
+          <div id="stream-list" class="stream-list"></div>
+          <p class="fine-print">Demo data only. Real waste classification follows your local regulations and your institution's EHS office.</p>
         </div>
       </section>
 
-      <section id="assistant" class="section assistant-section" aria-labelledby="assistant-heading">
-        <div class="section-inner">
-          <div class="chapter chapter-row">
-            <div class="chapter-head">
-              <p class="eyebrow"><span class="chapter-num">04</span> Assistant</p>
-              <h2 id="assistant-heading">Ask the pickup desk.</h2>
+      <section id="windows" class="section section-alt" aria-labelledby="windows-heading">
+        <div class="container">
+          <div class="section-head">
+            <h2 id="windows-heading">Pickup windows</h2>
+            <p>Windows are worked out from today's date in the visitor's browser: the next four Tuesdays and Thursdays, 09:00&ndash;12:00, at the Marrow Point Makerspace loading dock. Open slots are simulated. <span class="section-meta"><span id="window-count">0</span> upcoming windows</span></p>
+          </div>
+          <div id="window-list" class="window-grid"></div>
+        </div>
+      </section>
+
+      <section id="how" class="section" aria-labelledby="how-heading">
+        <div class="container how-grid">
+          <div>
+            <h2 id="how-heading">How BenchShield works with this site</h2>
+            <p class="how-intro">BenchShield can ask this site for a demo pickup after its visitor approves a consent card. This site's network then runs in that visitor's browser on the visitor's model and key.</p>
+            <ol class="steps">
+              <li>
+                <span class="step-num" aria-hidden="true">1</span>
+                <div><strong>BenchShield's assistant asks first.</strong> The visitor approves a consent card that names this site, its host and the first 140 characters of the request. The full request text is sent; nothing is fetched before the visitor allows it.</div>
+              </li>
+              <li>
+                <span class="step-num" aria-hidden="true">2</span>
+                <div><strong>This network runs in the visitor's browser.</strong> It uses the visitor's model and key, never ours, and reaches only the reads this bridge shares with the configured BenchShield origin: accepted streams and pickup windows.</div>
+              </li>
+              <li>
+                <span class="step-num" aria-hidden="true">3</span>
+                <div><strong>The pickup is confirmed here, on this origin.</strong> After the visitor clicks Open, a window on Harbor EHS Pickup shows the streams, container count, litres and window. They type their own name, email and room and confirm. The window closes and the chat gets only a demo reference and summary.</div>
+              </li>
+            </ol>
+            <div class="disclosure-box">
+              <h3>What this demo partner sees and does not see</h3>
+              <ul>
+                <li>It cannot see the caller's chat history, API key, bench inventory or the visitor details typed in its request window.</li>
+                <li>Its only write is <code>request_pickup</code>, confirmed in this site's own window. The caller's runtime closes that window as soon as the action resolves, so the chat carries the reference.</li>
+                <li>The calling chat has a 90-second turn budget. Only the consent card pauses it; the Open prompt and the request form count against it, so complete the pickup promptly.</li>
+                <li>No real collection, payment or email happens. Everything resets when the window closes.</li>
+              </ul>
             </div>
-            <p class="chapter-lede chapter-lede-right">Ask which waste streams this demo desk accepts, how they should be packed or when the next windows are. When BenchShield calls, this assistant opens its pickup window for the visitor to confirm.</p>
+            <details class="how-details">
+              <summary>Bridge access and caller checks</summary>
+              <p>This demo partner shares reads and the pickup write only with the BenchShield origin configured for its bridge. BenchShield's own bridge shares its public catalog and compatibility check with any agentic site. Demo data only; no real disposal.</p>
+            </details>
           </div>
 
-          <div class="prompt-row" role="group" aria-label="Example questions">
-            <span class="prompt-label">Try asking</span>
-            <button class="prompt-chip" type="button" data-prompt="Which waste streams do you accept, and how should solvents be packed?">Which streams do you accept?</button>
-            <button class="prompt-chip" type="button" data-prompt="What are the next pickup windows?">Next pickup windows</button>
-            <button class="prompt-chip" type="button" data-prompt="Can you take sodium metal in the standard pickup?">Can you take sodium metal?</button>
+          <aside class="caller-panel" aria-labelledby="caller-title">
+            <div class="caller-panel-head">
+              <h3 id="caller-title">BenchShield</h3>
+              <span class="panel-tag">Demo partner link</span>
+            </div>
+            <p class="caller-host">Host: <code id="caller-host">BenchShield</code></p>
+            <p class="caller-desc">BenchShield is the lab-safety site that requests demo pickups. Its bridge shares its public catalog and deterministic compatibility check with every origin, because those reads return only public facts.</p>
+            <ul class="caller-facts">
+              <li><span>Network <code>benchshield_desk</code> publishes the catalog and compatibility check.</span></li>
+              <li><span>This partner shares only with the configured BenchShield origin.</span></li>
+              <li><span>The pickup write opens in this site's own window for the visitor to review.</span></li>
+            </ul>
+            <a id="caller-link" class="button button-secondary" href="http://127.0.0.1:8080/">Open BenchShield</a>
+            <p class="demo-note">Demo only: no real collection, fee or email.</p>
+          </aside>
+        </div>
+      </section>
+
+      <section id="limits" class="section section-alt" aria-labelledby="limits-heading">
+        <div class="container">
+          <div class="section-head">
+            <h2 id="limits-heading">Demo terms and limits</h2>
+            <p>Harbor EHS Pickup is a static demo with no server. A request lives only in its confirmation window, references are simulated, and water-reactive metals, unknown chemicals and streams not listed are refused with a clear reason. If there is a real spill or exposure, leave the area, call emergency services and contact your local poison control centre.</p>
+          </div>
+          <ul class="source-list">
+            <li><a href="https://www.osha.gov/hazcom" rel="noopener">OSHA Hazard Communication Standard</a> <span>Hazard classes, labels and safety data sheets.</span></li>
+            <li><a href="https://cameochemicals.noaa.gov/" rel="noopener">NOAA CAMEO Chemicals</a> <span>Reactivity and hazardous mixing guidance.</span></li>
+            <li><a href="https://www.cdc.gov/niosh/npg/" rel="noopener">NIOSH Pocket Guide to Chemical Hazards</a> <span>Exposure limits and hazard summaries.</span></li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="assistant" class="section" aria-labelledby="assistant-heading">
+        <div class="container">
+          <div class="section-head">
+            <h2 id="assistant-heading">Assistant</h2>
+            <p>Ask which demo waste streams this desk accepts, how they should be packed or when the next pickup windows are. When BenchShield calls, the assistant opens its pickup window for the visitor to review and confirm.</p>
           </div>
 
-          <div class="assistant-frame">
-            <p class="assistant-intro">Ask about accepted streams, container rules or upcoming windows. The assistant runs in the visitor's browser on the visitor's chosen model and key.</p>
-            <p class="assistant-note">Your messages and the page data the assistant reads go to the LLM provider you choose in the settings below. The key stays in this browser and is sent only to that provider. Pickup requests are confirmed by the visitor in this site's own window.</p>
-            <p id="assistant-status" role="status">Connecting the assistant&hellip; If this message stays, the assistant could not load. You can still read the streams and windows directly.</p>
-            <div id="agent-app">
-              <div data-ns-slot="header"></div>
-              <div class="assistant-panels">
-                <div data-ns-slot="chat"></div>
-                <div data-ns-slot="agents"></div>
+          <div class="assistant-layout">
+            <div class="assistant-help">
+              <h3>Before you ask</h3>
+              <dl class="state-list">
+                <div>
+                  <dt>Setup</dt>
+                  <dd>In AI model settings, connect Otari or OpenRouter, or paste a key for an OpenAI-compatible provider that allows browser requests. The key stays in this browser and is sent only to that provider.</dd>
+                </div>
+                <div>
+                  <dt>Conversation</dt>
+                  <dd>Ask about accepted streams, container rules or upcoming windows. When BenchShield calls, this network runs in that visitor's browser on that visitor's model and key.</dd>
+                </div>
+                <div>
+                  <dt>Errors</dt>
+                  <dd>If no key is set, the chat asks for one. Refusals show the site's reason and no window opens. Declining the consent card sends no request to this site.</dd>
+                </div>
+              </dl>
+              <p class="assistant-note">Your messages and the page data the assistant reads go to the LLM provider you choose in the settings below. Pickup requests are confirmed by the visitor in this site's own window.</p>
+              <p id="assistant-status" role="status">Connecting the assistant&hellip; If this message stays, the assistant could not load. You can still read the streams and windows directly.</p>
+            </div>
+
+            <div class="assistant-panel">
+              <div class="prompt-row" role="group" aria-label="Example questions">
+                <span class="prompt-label">Example questions</span>
+                <button class="prompt-chip" type="button" data-prompt="Which waste streams do you accept, and how should solvents be packed?">Which streams do you accept?</button>
+                <button class="prompt-chip" type="button" data-prompt="What are the next pickup windows?">Next pickup windows</button>
+                <button class="prompt-chip" type="button" data-prompt="Can you take sodium metal in the standard pickup?">Can you take sodium metal?</button>
               </div>
-              <div data-ns-slot="settings"></div>
+              <div id="agent-app">
+                <div data-ns-slot="header"></div>
+                <div class="assistant-panels">
+                  <div data-ns-slot="chat"></div>
+                  <div data-ns-slot="agents"></div>
+                </div>
+                <div data-ns-slot="settings"></div>
+              </div>
             </div>
           </div>
         </div>
@@ -208,18 +198,17 @@
     </main>
 
     <footer class="site-footer">
-      <div class="footer-brand">
-        <span class="brand-mark brand-mark-small" aria-hidden="true">EHS</span>
-        <div>
+      <div class="container footer-inner">
+        <div class="footer-brand">
           <strong>Harbor EHS Pickup</strong>
-          <span>Open Agentic Web demo &middot; partner site</span>
+          <span>Open Agentic Web demo &middot; Partner waste desk</span>
         </div>
-      </div>
-      <p class="footer-meta">Network <code>harbor_ehs_pickup</code> &middot; demo data only, no real disposal, payment or email.</p>
-      <div class="footer-links">
-        <a href="#streams">Streams</a>
-        <a href="#windows">Windows</a>
-        <a href="#assistant">Assistant</a>
+        <p class="footer-meta">Network <code>harbor_ehs_pickup</code> &middot; Demo data only; no real disposal, payment or email.</p>
+        <div class="footer-links">
+          <a href="#streams">Streams</a>
+          <a href="#windows">Windows</a>
+          <a href="#assistant">Assistant</a>
+        </div>
       </div>
     </footer>
   </body>

@@ -123,9 +123,8 @@ class PickupPage {
     this.el["stream-count"].textContent = String(streams.length);
     this.el["window-count"].textContent = String(windows.length);
 
-    const streamRows = streams.map((stream, index) =>
+    const streamRows = streams.map((stream) =>
       make(this.doc, "article", { class: "stream-row" }, [
-        make(this.doc, "span", { class: "stream-index", text: String(index + 1).padStart(2, "0") }),
         make(this.doc, "div", { class: "stream-head" }, [
           make(this.doc, "span", { class: "stream-id", text: stream.id }),
           make(this.doc, "h3", { class: "stream-name", text: stream.name }),
@@ -139,7 +138,6 @@ class PickupPage {
     );
     streamRows.push(
       make(this.doc, "article", { class: "stream-row stream-row-muted" }, [
-        make(this.doc, "span", { class: "stream-index", text: String(streams.length + 1).padStart(2, "0") }),
         make(this.doc, "div", { class: "stream-head" }, [
           make(this.doc, "span", { class: "stream-id", text: "not accepted" }),
           make(this.doc, "h3", { class: "stream-name", text: STREAM_NOT_ACCEPTED.name }),
