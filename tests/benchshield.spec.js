@@ -173,4 +173,16 @@ test.describe("BenchShield behaviour (old-UI baseline)", () => {
     expect(ratio).toBeLessThan(1.5);
     await page.emulateMedia({ media: "screen" });
   });
+
+  test("assistant shows its setup state and prompt starters only fill the input", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.locator("#assistant-status")).toContainText(/provider key/i);
+    await expect(page.locator("#ns-msgs")).toHaveAttribute("tabindex", "0");
+    const conversation = await page.locator("#ns-msgs").innerText();
+    const chip = page.locator(".prompt-chip").first();
+    const prompt = await chip.getAttribute("data-prompt");
+    await chip.click();
+    await expect(page.locator("#ns-input")).toHaveValue(prompt);
+    expect(await page.locator("#ns-msgs").innerText()).toBe(conversation);
+  });
 });

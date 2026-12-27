@@ -6,7 +6,7 @@
 import { BenchStore } from "./bench-store.js";
 import { ChemicalData, SOURCES } from "./chemical-data.js";
 import { SITE_CONFIG } from "./site-config.js";
-import { make } from "./page-dom.js";
+import { make, svg } from "./page-dom.js";
 
 /**
  * Creates the running page when the module loads.
@@ -362,15 +362,15 @@ class BenchPage {
     const rows = pairs.map((pair) => {
       const sources = pair.sourceIds.map((id) => sourceTitles.get(id) || id).join("; ");
       const icon = pair.level === "danger"
-        ? make(this.doc, "svg", { class: "finding-icon", viewBox: "0 0 20 20", "aria-hidden": "true", focusable: "false" }, [
-          make(this.doc, "path", { d: "M6 1h8l5 5v8l-5 5H6l-5-5V6z", fill: "currentColor" }),
-          make(this.doc, "path", { d: "M10 5v6", fill: "none", stroke: "#fff", "stroke-width": "2", "stroke-linecap": "round" }),
-          make(this.doc, "circle", { cx: "10", cy: "14", r: "1.2", fill: "#fff" }),
+        ? svg(this.doc, "svg", { class: "finding-icon", viewBox: "0 0 20 20", "aria-hidden": "true", focusable: "false" }, [
+          svg(this.doc, "path", { d: "M6 1h8l5 5v8l-5 5H6l-5-5V6z", fill: "currentColor" }),
+          svg(this.doc, "path", { d: "M10 5v6", fill: "none", stroke: "#fff", "stroke-width": "2", "stroke-linecap": "round" }),
+          svg(this.doc, "circle", { cx: "10", cy: "14", r: "1.2", fill: "#fff" }),
         ])
-        : make(this.doc, "svg", { class: "finding-icon", viewBox: "0 0 20 20", "aria-hidden": "true", focusable: "false" }, [
-          make(this.doc, "path", { d: "M10 1.5 19 18H1z", fill: "currentColor" }),
-          make(this.doc, "path", { d: "M10 7v5", fill: "none", stroke: "#fff", "stroke-width": "2", "stroke-linecap": "round" }),
-          make(this.doc, "circle", { cx: "10", cy: "15", r: "1.1", fill: "#fff" }),
+        : svg(this.doc, "svg", { class: "finding-icon", viewBox: "0 0 20 20", "aria-hidden": "true", focusable: "false" }, [
+          svg(this.doc, "path", { d: "M10 1.5 19 18H1z", fill: "currentColor" }),
+          svg(this.doc, "path", { d: "M10 7v5", fill: "none", stroke: "#fff", "stroke-width": "2", "stroke-linecap": "round" }),
+          svg(this.doc, "circle", { cx: "10", cy: "15", r: "1.1", fill: "#fff" }),
         ]);
       return make(this.doc, "article", { class: `risk-row risk-${pair.level}` }, [
         make(this.doc, "div", { class: "risk-head" }, [

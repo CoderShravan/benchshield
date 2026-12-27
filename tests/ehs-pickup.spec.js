@@ -48,4 +48,23 @@ test.describe("Harbor EHS Pickup behaviour", () => {
     expect(returned).not.toContain("test@example.org");
     expect(returned).not.toContain("Bench 2");
   });
+
+  test("pickup window cancel returns a refusal and requests nothing", async ({ page }) => {
+    await page.goto(PEER);
+    await page.evaluate(async () => {
+      const { PickupWindow } = await import("/bridge/pickup-window.js");
+      const { PickupStore } = await import("/js/waste-store.js");
+      const windowId = new PickupStore().windows()[0].id;
+      window.__pickupPromise = PickupWindow.start(
+        { streams: ["nonhalogenated_solvents"], containerCount: 1, totalLitres: 2, windowId },
+        { callerOrigin: "http://127.0.0.1:8080" },
+      );
+    });
+    await page.locator("#pickup-name").waitFor();
+    await page.getByRole("button", { name: "Cancel" }).click();
+    await expect(page.locator(".window-card")).toContainText("Nothing was requested");
+    const result = await page.evaluate(() => window.__pickupPromise);
+    expect(result.ok).toBe(false);
+    expect(result.reason).toMatch(/cancelled/i);
+  });
 });

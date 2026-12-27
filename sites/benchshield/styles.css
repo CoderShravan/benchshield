@@ -69,22 +69,22 @@
   --space-7: 48px;
   --space-8: 80px;
   --content: 1200px;
-  --ink-soft: var(--ink-soft);
-  --paper-alt: var(--paper-alt);
-  --signal-hover: var(--signal-hover);
-  --surface-hover: var(--surface-hover);
-  --chip-hover: var(--chip-hover);
-  --on-dark-muted: var(--on-dark-muted);
-  --ok-soft: var(--ok-soft);
-  --ok-ink: var(--ok-ink);
-  --danger-soft: var(--danger-soft);
-  --danger-ink: var(--danger-ink);
-  --signal-soft: var(--signal-soft);
-  --surface-subtle: var(--surface-subtle);
-  --border-strong: var(--border-strong);
-  --empty-border: var(--empty-border);
-  --scrim: var(--scrim);
-  --on-dark-fill: var(--on-dark-fill);
+  --ink-soft: #303336;
+  --paper-alt: #ECE9E2;
+  --signal-hover: #F2C200;
+  --surface-hover: #E8E5DC;
+  --chip-hover: #E4E0D6;
+  --on-dark-muted: #D0CEC7;
+  --ok-soft: #E7F0E9;
+  --ok-ink: #14452D;
+  --danger-soft: #F8E6E4;
+  --danger-ink: #751812;
+  --signal-soft: #FFF4CC;
+  --surface-subtle: #FAF9F6;
+  --border-strong: #9C998F;
+  --empty-border: #918E84;
+  --scrim: rgba(20, 23, 26, 0.55);
+  --on-dark-fill: rgba(255, 255, 255, 0.12);
 }
 
 *,
@@ -96,6 +96,7 @@
 html {
   scroll-behavior: smooth;
   color-scheme: light;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
@@ -881,7 +882,7 @@ svg {
   margin-top: var(--space-4);
   padding-top: var(--space-3);
   border-top: 1px solid var(--line);
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.5;
   color: var(--muted);
 }
@@ -964,7 +965,7 @@ svg {
 
 .zone-guidance {
   margin-bottom: var(--space-4);
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.5;
   color: var(--muted);
 }
@@ -1201,9 +1202,33 @@ svg {
 .pickup-details summary {
   display: inline-flex;
   align-items: center;
+  gap: var(--space-2);
   min-height: 44px;
+  list-style: none;
   cursor: pointer;
   font-weight: 500;
+}
+
+.pickup-details summary::-webkit-details-marker,
+#agent-app details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.pickup-details summary::before,
+#agent-app details > summary::before {
+  content: "";
+  flex: 0 0 auto;
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg);
+  transition: transform 160ms ease;
+}
+
+.pickup-details[open] summary::before,
+#agent-app details[open] > summary::before {
+  transform: rotate(45deg);
 }
 
 .pickup-details p {
@@ -1487,8 +1512,9 @@ svg {
 #agent-app details > summary {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: var(--space-2);
   min-height: 44px;
+  list-style: none;
 }
 
 #agent-app input:not([type="checkbox"]):not([type="radio"]),
@@ -1541,6 +1567,7 @@ svg {
 }
 
 body > dialog {
+  overscroll-behavior: contain;
   width: 88%;
   max-width: 640px;
   padding: var(--space-5);
