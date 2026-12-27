@@ -4,11 +4,11 @@ Fill every **TODO** before submitting. This file is a working checklist, not the
 
 ## Required by the challenge
 
-- [ ] **Public site URL:** `TODO: https://benchshield.onrender.com/` (Render Blueprint; replace with the actual URL Render shows)
-- [ ] Public conforming JSON network file: `TODO: https://benchshield.onrender.com/benchshield_desk.network.json`
-- [ ] Public manifest: `TODO: https://benchshield.onrender.com/agent-manifest.json`
-- [ ] Runtime file that runs the network in the browser: `runtime/index.js` and supporting files under `https://benchshield.onrender.com/runtime/`
-- [ ] Interface for users/agents to interact with the network: the BenchShield page and **Ask BenchShield** section, plus the partner Harbor EHS Pickup page at `TODO: https://harbor-ehs-pickup.onrender.com/`
+- [x] **Public site URL:** https://benchshield-ryju.onrender.com/
+- [x] Public conforming JSON network file: https://benchshield-ryju.onrender.com/benchshield_desk.network.json
+- [x] Public manifest: https://benchshield-ryju.onrender.com/agent-manifest.json
+- [x] Runtime file that runs the network in the browser: `runtime/index.js` and supporting files under `https://benchshield-ryju.onrender.com/runtime/`
+- [x] Interface for users/agents to interact with the network: the BenchShield page and **Ask BenchShield** section, plus the partner Harbor EHS Pickup page at https://harbor-ehs-pickup-ryju.onrender.com/
 - [ ] Optional LLM/key configuration interface: reference runtime **AI model settings** (BYOK via Otari, OpenRouter or another OpenAI-compatible provider)
 - [ ] Agent network can interact with the website: inventory, compatibility findings, storage zones, labels change on the page through site actions
 - [ ] Agent network interacts with another agentic website: Harbor EHS Pickup reads and `request_pickup` write, after consent and in the partner's window
@@ -24,7 +24,7 @@ Fill every **TODO** before submitting. This file is a working checklist, not the
 - [ ] `npm test` passes (40 tests) - paste the summary line
 - [ ] `npm run check:networks` passes with no warnings
 - [ ] `npm run check:partners` passes both directions (with local servers on the production origins or after `set-origins`)
-- [ ] Conformance check on the deployed caller URL: `TODO: paste Result line` (run with `CONFORMANCE_OTARI_API_KEY=<low-limit key> node <agentic-web>/conformance/check_site.mjs <caller URL>`)
+- [x] Conformance check on the deployed caller URL (no key set): **PASS** via `node <agentic-web>/conformance/check_site.mjs https://benchshield-ryju.onrender.com/`; live CORS headers confirmed on manifests/network files and no `X-Frame-Options` on bridge pages. Re-run with `CONFORMANCE_OTARI_API_KEY=<low-limit key>` to confirm the one real model request.
 - [ ] One real live chat turn with your own key: conflict explanation, label generation, and pickup with consent card -> partner window -> reference
 - [ ] Declining the consent card sends nothing and the assistant says no pickup was requested
 - [ ] Optional community tool/service: `TODO: link + description if you publish the rule table / partner kit separately`

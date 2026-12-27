@@ -7,6 +7,18 @@ Two linked **Open Agentic Web** sites for small labs and makerspaces:
 
 Built for the [Cognizant Open Agentic Web Challenge](https://cognizant-agenticweb.devpost.com/) against the MVP Profile 0.3 spec and the [agentify-website skill](https://github.com/cognizant-ai-labs/agentic-web/tree/main/skills/agentify-website).
 
+## Live on Render
+
+| Site | URL |
+| --- | --- |
+| **BenchShield** (caller) | <https://benchshield-ryju.onrender.com/> |
+| BenchShield network / manifest | <https://benchshield-ryju.onrender.com/benchshield_desk> · <https://benchshield-ryju.onrender.com/agent-manifest.json> |
+| **Harbor EHS Pickup** (partner) | <https://harbor-ehs-pickup-ryju.onrender.com/> |
+| Harbor EHS Pickup network / manifest | <https://harbor-ehs-pickup-ryju.onrender.com/harbor_ehs_pickup> · <https://harbor-ehs-pickup-ryju.onrender.com/agent-manifest.json> |
+| Render Blueprint dashboard | <https://dashboard.render.com/blueprint/exs-dcod2q6k1f9s73bbrb40> |
+
+Both sites are static Render services built by `render.yaml` + `scripts/render_build.mjs`; pushes to `main` auto-deploy. Origins are baked at build time from Render's own URLs, so the deployed caller manifest allows only `https://harbor-ehs-pickup-ryju.onrender.com` and the deployed partner bridge shares only with `https://benchshield-ryju.onrender.com`.
+
 ![BenchShield home page](docs/screenshots/benchshield-home.png)
 
 ![Harbor EHS Pickup home page](docs/screenshots/ehs-pickup-home.png)
@@ -124,7 +136,8 @@ Verification status on 2026-12-26 (Windows, Node v24.12.0, Chrome 159, upstream 
 - `conformance/check_site.mjs` (local `--local-site`): **PASS** for both sites. The real model request was skipped because no Otari key was set (P2 INFO). Expected local WARNs: `S2 site.https` (loopback http is allowed for testing) and on the caller `P4 page.asks`, which notes `website_remove_chemical` has "remove" in its name but is an undoable write (the chemical can be added back), so it is intentionally not irreversible.
 - Pickup window browser smoke test (headless Chrome, real DOM): validation errors show on blank submit; visitor details display in the window; the result returned to the caller (`ok`, `reference`, `summary`, `note`) contains no name, email or room. The upstream runtime closes the popup once the action resolves; the reference is durable in the chat, not in the window.
 - Independent test-engineer review found and this repo fixed: unaccepted stream `none` now reaches the site's own refusal reason through the schema; container count must be at least the number of streams; `request_pickup` says "only when the visitor asks"; BenchShield's front agent has the bridge reads for external callers; consent and privacy copy now match runtime behavior. Remaining runtime behaviors are documented below, not patched, because `runtime/` is copied unchanged from upstream.
-- **Not yet verified here:** a live model turn end to end with a real provider key, an actual hosted HTTPS deployment, and the complete chat -> consent -> Open -> partner window path driven by a real model. Do these with your own Otari/OpenRouter key after deploying.
+- **Live deployment (27 Dec 2026):** both sites are live on Render (`benchshield-ryju.onrender.com`, `harbor-ehs-pickup-ryju.onrender.com`). `curl` confirms `Access-Control-Allow-Origin: *` on both manifests and network files, no `X-Frame-Options` on either bridge page, and the deployed network files/configs carry the production origins. Official `conformance/check_site.mjs https://benchshield-ryju.onrender.com/` → **PASS** (real model request skipped without a key; expected local-equivalent WARN `P4 page.asks` for undoable `remove_chemical`).
+- **Not yet verified here:** a live model turn end to end with a real provider key, and the complete chat -> consent -> Open -> partner window path driven by a real model. Do these with your own Otari/OpenRouter key on the live site.
 
 ## Deploy (two static origins)
 
@@ -141,15 +154,17 @@ Verification status on 2026-12-26 (Windows, Node v24.12.0, Chrome 159, upstream 
 
 Both build from the repo root. Render sets `RENDER_EXTERNAL_URL` for the service being built, and the Blueprint passes the other service's URL through `fromService` (`PEER_ORIGIN` / `CALLER_ORIGIN`). `scripts/render_build.mjs` then runs `scripts/set_origins.mjs` and rebuilds that site's network JSON and bridge files, so the deployed origins match the real `*.onrender.com` URLs even if Render adjusts a service name. CORS headers and the sandbox-worker CSP are declared in `render.yaml`; `bridge/` is never blocked from framing. `.node-version` pins Node 22.
 
-The Blueprint and build script are verified locally with simulated Render environment variables (both builds rewrite origins correctly, 40 tests pass, network checks OK). **No Render login or API key was available in the build environment, so the actual Render deploy still needs your authorization** — pick one option below.
+The Blueprint was created and approved through the Render CLI on 27 Dec 2026. Render adjusted the service names to avoid collisions: **`benchshield-ryju`** (`https://benchshield-ryju.onrender.com`) and **`harbor-ehs-pickup-ryju`** (`https://harbor-ehs-pickup-ryju.onrender.com`). Both deploys are live; the caller's first build raced the peer service's creation but Render's automatic retry succeeded, and the origin rewrite handled the suffixed URLs automatically. Future pushes to `main` redeploy both sites (`autoDeployTrigger: commit`).
 
-**Option A — Render Dashboard (about 1 minute, stable path):**
+To re-create the Blueprint from scratch:
+
+**Option A — Render Dashboard (stable path):**
 
 1. Open <https://dashboard.render.com/blueprints> and choose **New → Blueprint** (or open <https://render.com/deploy?repo=https://github.com/CoderShravan/benchshield>).
 2. Connect GitHub, select `CoderShravan/benchshield`, branch `main`, Blueprint path `render.yaml`.
 3. Review the two static sites and click **Deploy Blueprint**. Render creates both services and runs their first builds.
-4. Copy the real URLs shown (typically `https://benchshield.onrender.com` and `https://harbor-ehs-pickup.onrender.com`).
-5. Verify from your machine:
+4. Copy the real URLs shown in the dashboard.
+5. Verify from your machine (replace with the actual URLs):
 
 ```sh
 curl -sI https://benchshield.onrender.com/agent-manifest.json | grep -i access-control
@@ -170,7 +185,7 @@ render ea blueprints create --name benchshield \
 render ea blueprints approve <exs-id-printed-by-create>
 ```
 
-The Blueprint CLI commands are public alpha; the Dashboard path is the stable fallback. Both services auto-deploy on pushes to `main` (`autoDeployTrigger: commit`). After they are live, run the same verification commands as Option A.
+The Blueprint CLI commands are public alpha; the Dashboard path is the stable fallback. Both services auto-deploy on pushes to `main` (`autoDeployTrigger: commit`). The commands used here were: `render ea blueprints create --name benchshield --repo https://github.com/CoderShravan/benchshield --branch main --path render.yaml --confirm -o json` followed by `render ea blueprints approve <exs-id> --confirm -o json`.
 
 ### Other static hosts (Cloudflare Pages / Netlify / Vercel)
 
