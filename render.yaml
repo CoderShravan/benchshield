@@ -1,0 +1,84 @@
+# Render Blueprint: two static sites on two origins.
+#
+# Deploy: Render Dashboard -> New -> Blueprint -> select CoderShravan/benchshield.
+# Or with Render CLI v2.35+ (RENDER_API_KEY set):
+#   render blueprints validate render.yaml
+#   render ea blueprints create --name benchshield --repo https://github.com/CoderShravan/benchshield --branch main --path render.yaml
+#   render ea blueprints approve <exs-id>
+#
+# Each service builds from the repo root so scripts/render_build.mjs can rewrite origins
+# from RENDER_EXTERNAL_URL (its own site) and the other service's RENDER_EXTERNAL_URL
+# (resolved by fromService). Public agent files get CORS headers; bridge/ stays frameable.
+
+services:
+  - type: web
+    name: benchshield
+    runtime: static
+    branch: main
+    autoDeployTrigger: commit
+    buildCommand: node scripts/render_build.mjs benchshield
+    staticPublishPath: sites/benchshield
+    envVars:
+      - key: PEER_ORIGIN
+        fromService:
+          type: web
+          name: harbor-ehs-pickup
+          envVarKey: RENDER_EXTERNAL_URL
+    headers:
+      - path: /agent-manifest.json
+        name: Access-Control-Allow-Origin
+        value: "*"
+      - path: /benchshield_desk.network.json
+        name: Access-Control-Allow-Origin
+        value: "*"
+      - path: /links.json
+        name: Access-Control-Allow-Origin
+        value: "*"
+      - path: /agent-mcp.json
+        name: Access-Control-Allow-Origin
+        value: "*"
+      - path: /.well-known/nsdeploy.json
+        name: Access-Control-Allow-Origin
+        value: "*"
+      - path: /.well-known/nsdeploy-agent.json
+        name: Access-Control-Allow-Origin
+        value: "*"
+      - path: /runtime/sandbox-worker.js
+        name: Content-Security-Policy
+        value: "default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'"
+
+  - type: web
+    name: harbor-ehs-pickup
+    runtime: static
+    branch: main
+    autoDeployTrigger: commit
+    buildCommand: node scripts/render_build.mjs ehs-pickup
+    staticPublishPath: sites/ehs-pickup
+    envVars:
+      - key: CALLER_ORIGIN
+        fromService:
+          type: web
+          name: benchshield
+          envVarKey: RENDER_EXTERNAL_URL
+    headers:
+      - path: /agent-manifest.json
+        name: Access-Control-Allow-Origin
+        value: "*"
+      - path: /harbor_ehs_pickup.network.json
+        name: Access-Control-Allow-Origin
+        value: "*"
+      - path: /links.json
+        name: Access-Control-Allow-Origin
+        value: "*"
+      - path: /agent-mcp.json
+        name: Access-Control-Allow-Origin
+        value: "*"
+      - path: /.well-known/nsdeploy.json
+        name: Access-Control-Allow-Origin
+        value: "*"
+      - path: /.well-known/nsdeploy-agent.json
+        name: Access-Control-Allow-Origin
+        value: "*"
+      - path: /runtime/sandbox-worker.js
+        name: Content-Security-Policy
+        value: "default-src 'none'; script-src blob:; connect-src 'none'; worker-src 'none'"

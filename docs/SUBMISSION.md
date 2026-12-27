@@ -4,11 +4,11 @@ Fill every **TODO** before submitting. This file is a working checklist, not the
 
 ## Required by the challenge
 
-- [ ] **Public site URL:** `TODO: https://<caller>.pages.dev/`
-- [ ] Public conforming JSON network file: `TODO: https://<caller>.pages.dev/benchshield_desk.network.json`
-- [ ] Public manifest: `TODO: https://<caller>.pages.dev/agent-manifest.json`
-- [ ] Runtime file that runs the network in the browser: `runtime/index.js` and supporting files under `https://<caller>.pages.dev/runtime/`
-- [ ] Interface for users/agents to interact with the network: the BenchShield page and **Ask BenchShield** section, plus the partner Harbor EHS Pickup page at `TODO: https://<peer>.pages.dev/`
+- [ ] **Public site URL:** `TODO: https://benchshield.onrender.com/` (Render Blueprint; replace with the actual URL Render shows)
+- [ ] Public conforming JSON network file: `TODO: https://benchshield.onrender.com/benchshield_desk.network.json`
+- [ ] Public manifest: `TODO: https://benchshield.onrender.com/agent-manifest.json`
+- [ ] Runtime file that runs the network in the browser: `runtime/index.js` and supporting files under `https://benchshield.onrender.com/runtime/`
+- [ ] Interface for users/agents to interact with the network: the BenchShield page and **Ask BenchShield** section, plus the partner Harbor EHS Pickup page at `TODO: https://harbor-ehs-pickup.onrender.com/`
 - [ ] Optional LLM/key configuration interface: reference runtime **AI model settings** (BYOK via Otari, OpenRouter or another OpenAI-compatible provider)
 - [ ] Agent network can interact with the website: inventory, compatibility findings, storage zones, labels change on the page through site actions
 - [ ] Agent network interacts with another agentic website: Harbor EHS Pickup reads and `request_pickup` write, after consent and in the partner's window

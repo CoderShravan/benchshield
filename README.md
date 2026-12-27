@@ -128,37 +128,63 @@ Verification status on 2026-12-26 (Windows, Node v24.12.0, Chrome 159, upstream 
 
 ## Deploy (two static origins)
 
-Any static host that can send custom headers works. **Both sites must be HTTPS and on different origins.** GitHub Pages cannot set the required `Access-Control-Allow-Origin: *` headers, so use Cloudflare Pages, Netlify or Vercel. `_headers` and `vercel.json` are included in each site folder. No build command is needed because the networks are already built in the repo.
+**Both sites must be HTTPS on different origins.** Anything that can send custom headers works, but GitHub Pages cannot set the required `Access-Control-Allow-Origin: *` headers, so use Render, Cloudflare Pages, Netlify or Vercel. **Render is the primary target and is wired up in `render.yaml`.**
 
-The repo has not been deployed yet because no hosting credentials were available while building. Steps for Cloudflare Pages (free):
+### Render (Blueprint: two static sites)
+
+`render.yaml` at the repo root declares two free Render static sites:
+
+| Service | Publishes | Build command |
+| --- | --- | --- |
+| `benchshield` | `sites/benchshield` | `node scripts/render_build.mjs benchshield` |
+| `harbor-ehs-pickup` | `sites/ehs-pickup` | `node scripts/render_build.mjs ehs-pickup` |
+
+Both build from the repo root. Render sets `RENDER_EXTERNAL_URL` for the service being built, and the Blueprint passes the other service's URL through `fromService` (`PEER_ORIGIN` / `CALLER_ORIGIN`). `scripts/render_build.mjs` then runs `scripts/set_origins.mjs` and rebuilds that site's network JSON and bridge files, so the deployed origins match the real `*.onrender.com` URLs even if Render adjusts a service name. CORS headers and the sandbox-worker CSP are declared in `render.yaml`; `bridge/` is never blocked from framing. `.node-version` pins Node 22.
+
+The Blueprint and build script are verified locally with simulated Render environment variables (both builds rewrite origins correctly, 40 tests pass, network checks OK). **No Render login or API key was available in the build environment, so the actual Render deploy still needs your authorization** — pick one option below.
+
+**Option A — Render Dashboard (about 1 minute, stable path):**
+
+1. Open <https://dashboard.render.com/blueprints> and choose **New → Blueprint** (or open <https://render.com/deploy?repo=https://github.com/CoderShravan/benchshield>).
+2. Connect GitHub, select `CoderShravan/benchshield`, branch `main`, Blueprint path `render.yaml`.
+3. Review the two static sites and click **Deploy Blueprint**. Render creates both services and runs their first builds.
+4. Copy the real URLs shown (typically `https://benchshield.onrender.com` and `https://harbor-ehs-pickup.onrender.com`).
+5. Verify from your machine:
 
 ```sh
-npx wrangler login
+curl -sI https://benchshield.onrender.com/agent-manifest.json | grep -i access-control
+curl -sI https://harbor-ehs-pickup.onrender.com/harbor_ehs_pickup.network.json | grep -i access-control
+curl -sI https://benchshield.onrender.com/bridge/action-bridge.html | grep -i x-frame-options   # should print nothing
+CONFORMANCE_OTARI_API_KEY=<low-limit-key> node <agentic-web>/conformance/check_site.mjs https://benchshield.onrender.com/
+```
+
+**Option B — Render CLI (v2.35+):**
+
+```sh
+# Create an API key in Render Dashboard -> Account Settings -> API Keys.
+export RENDER_API_KEY=rnd_...
+render workspace set <workspace-id>          # list workspaces with: render workspaces
+render blueprints validate render.yaml
+render ea blueprints create --name benchshield \
+  --repo https://github.com/CoderShravan/benchshield --branch main --path render.yaml
+render ea blueprints approve <exs-id-printed-by-create>
+```
+
+The Blueprint CLI commands are public alpha; the Dashboard path is the stable fallback. Both services auto-deploy on pushes to `main` (`autoDeployTrigger: commit`). After they are live, run the same verification commands as Option A.
+
+### Other static hosts (Cloudflare Pages / Netlify / Vercel)
+
+`_headers` and `vercel.json` are included in each site folder. No build command is needed because the networks are already built in the repo. To switch origins for a non-Render host, run `npm run set-origins -- --caller <caller-origin> --peer <peer-origin>`, then `npm run build:networks`, `npm test` and `npm run check:networks` before deploying each folder. `set-origins` rewrites the partner URL/link label in `benchshield_desk.hocon`, `allowed_peers` in the BenchShield manifest, both `js/site-config.js` files and fallback links in the HTML; `npm run set-origins -- --reset` returns to local URLs. Tests read the configured origins, so they pass for production origins too.
+
+```sh
+# Cloudflare Pages example
 npx wrangler pages project create benchshield --production-branch=main
 npx wrangler pages project create harbor-ehs-pickup --production-branch=main
-
-# Use the actual *.pages.dev URLs Wrangler prints (names may be adjusted if taken).
 npm run set-origins -- --caller https://benchshield.pages.dev --peer https://harbor-ehs-pickup.pages.dev
-npm run build:networks
-npm test
-npm run check:networks
-
+npm run build:networks && npm test && npm run check:networks
 npx wrangler pages deploy sites/ehs-pickup --project-name=harbor-ehs-pickup --branch=main
 npx wrangler pages deploy sites/benchshield --project-name=benchshield --branch=main
 ```
-
-Then verify:
-
-```sh
-curl -I https://benchshield.pages.dev/agent-manifest.json        # Access-Control-Allow-Origin: *
-curl -I https://harbor-ehs-pickup.pages.dev/harbor_ehs_pickup.network.json
-CONFORMANCE_OTARI_API_KEY=<key> node <agentic-web>/conformance/check_site.mjs https://benchshield.pages.dev/
-```
-
-`npm run set-origins` rewrites the partner URL and link label in `benchshield_desk.hocon`, `allowed_peers` in the BenchShield manifest, and both `js/site-config.js` files (plus fallback links in the HTML). Always run `npm run build:networks` after it. `npm run set-origins -- --reset` returns to local URLs.
-
-- **Netlify:** deploy each site folder (`npx netlify deploy --prod --dir sites/benchshield`); `_headers` is honoured.
-- **Vercel:** deploy each site folder as its own project; `vercel.json` sets the same headers.
 
 Once hosted, you may open a PR adding the site to the [Agentic Websites list](https://github.com/cognizant-ai-labs/agentic-web/blob/main/docs/agentic_websites.md).
 
@@ -167,8 +193,11 @@ Once hosted, you may open a PR adding the site to the [Agentic Websites list](ht
 ```text
 sites/benchshield/        caller site (index.html, styles.css, fonts/, js/, bridge/, runtime/, tests/, benchshield_desk.hocon)
 sites/ehs-pickup/         partner site (same shape, fonts/, harbor_ehs_pickup.hocon, bridge/pickup-window.js)
+render.yaml               Render Blueprint: two static sites + CORS/CSP headers + cross-service URLs
+scripts/render_build.mjs  Render build entry point: bake origins from RENDER_EXTERNAL_URL and rebuild the site
 scripts/set_origins.mjs   switch partner/caller origins for deployment
 scripts/dev.mjs           runs both local servers
+.node-version             pins Node 22 for Render
 tools/agentify/           vendored build/check/serve scripts and templates from cognizant-ai-labs/agentic-web (Apache-2.0)
 docs/                     design system, sources/rule mapping, demo script, submission checklist, before/after screenshots
 .opencode/agents/         code-optimizer, test-engineer, desloppy, frontend-polish
