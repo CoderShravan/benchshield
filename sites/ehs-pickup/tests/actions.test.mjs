@@ -26,7 +26,8 @@ const bridgeByName = new Map(bridgeActions.map((definition) => [definition.name,
 
 const manifest = JSON.parse(await readFile(new URL("../agent-manifest.json", import.meta.url), "utf8"));
 const config = JSON.parse(await readFile(new URL(`../${NETWORK_NAME}.network.json`, import.meta.url), "utf8"));
-const CALLER_ORIGIN = "http://127.0.0.1:8080";
+const { SITE_CONFIG } = await import("../js/site-config.js");
+const CALLER_ORIGIN = SITE_CONFIG.callerUrl.replace(/\/$/, "");
 
 test("network file validates and starts at the manifest front agent", () => {
   const network = new AgentNetwork(config, NETWORK_NAME);
@@ -83,8 +84,8 @@ test("page read returns streams, upcoming windows, limits and page facts", () =>
   assert.ok(state.windows[0].id.startsWith("win-"));
   assert.equal(state.limits.maxContainers, 12);
   assert.equal(state.limits.maxLitresPerContainer, 4);
-  assert.equal(state.pageFacts.callerUrl, `${CALLER_ORIGIN}/`);
-  assert.equal(state.pageFacts.callerNetworkUrl, `${CALLER_ORIGIN}/benchshield_desk`);
+  assert.equal(state.pageFacts.callerUrl, SITE_CONFIG.callerUrl);
+  assert.equal(state.pageFacts.callerNetworkUrl, SITE_CONFIG.callerNetworkUrl);
   assert.equal(state.pageFacts.demoOnly, true);
   assert.ok(state.streamNotAccepted.notes.includes("Water-reactive"));
   assert.deepEqual(JSON.parse(JSON.stringify(state)), state);
@@ -93,8 +94,8 @@ test("page read returns streams, upcoming windows, limits and page facts", () =>
   assert.equal(document.getElementById("window-count").textContent, "4");
   assert.equal(document.getElementById("stream-list").children.length, 7, "six streams plus the not-accepted card");
   assert.equal(document.getElementById("window-list").children.length, 4);
-  assert.equal(document.getElementById("caller-link").getAttribute("href"), `${CALLER_ORIGIN}/`);
-  assert.equal(document.getElementById("caller-host").textContent, "127.0.0.1:8080");
+  assert.equal(document.getElementById("caller-link").getAttribute("href"), SITE_CONFIG.callerUrl);
+  assert.equal(document.getElementById("caller-host").textContent, new URL(SITE_CONFIG.callerUrl).host);
 });
 
 test("bridge reads return the same public facts", () => {

@@ -30,7 +30,11 @@ npm run check:partners      # check_partner.mjs both directions (servers must be
 - Any helper added in `site-actions.js` wraps the page's own method; no business rules duplicated there.
 - When changing URLs or origins, edit `sites/*/js/site-config.js` and the network/manifest through `scripts/set_origins.mjs`, then run `npm run build:networks`.
 
-## Agents
+## Agents and skills
 
 - `.opencode/agents/code-optimizer.md` - trims dead code, duplication and fluff without changing behavior. Run after implementation changes.
 - `.opencode/agents/test-engineer.md` - runs the test suite, network/partner checks, browser conformance if available, and reports gaps without editing source.
+- `.opencode/agents/desloppy.md` - finds sloppy/template-generated UI patterns and redesigns sections using the reference-informed design system.
+- `.opencode/agents/frontend-polish.md` - baselines screenshots, improves the rendered UI, keeps only measurable improvements, and verifies tests + conformance.
+
+Skills live in `.opencode/skills/`: `frontend-design` (tokens, type, section recipes), `design-reference-analysis` (translate references, do not copy), `ux-heuristics-audit`, `accessibility-audit`, and `responsive-performance`. Read the relevant skill before restyling any page. Design tokens and the reference brief are documented in `docs/DESIGN.md`; fonts are local under each site's `fonts/` folder (OFL, see `THIRD_PARTY_NOTICES.md`).

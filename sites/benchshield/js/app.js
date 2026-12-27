@@ -38,10 +38,11 @@ class BenchPage {
     "stat-chemicals",
     "stat-danger",
     "stat-caution",
+    "bench-summary",
+    "risk-summary",
     "chemical-select",
     "add-chemical",
-    "preset-select",
-    "load-preset",
+    "preset-chips",
     "bench-message",
     "inventory-list",
     "compatibility-panel",
@@ -74,9 +75,8 @@ class BenchPage {
    */
   start() {
     this.fillChemicalSelect();
-    this.fillPresetSelect();
+    this.fillPresetChips();
     this.el["partner-link"].setAttribute("href", this.config.partnerUrl);
-    this.el["partner-link"].textContent = `Open ${this.config.partnerLabel}`;
     this.el["partner-host"].textContent = new URL(this.config.partnerUrl).host;
 
     this.el["add-chemical"].addEventListener("click", () => {
@@ -86,14 +86,9 @@ class BenchPage {
         select.value = "";
       }
     });
-    this.el["load-preset"].addEventListener("click", () => {
-      const select = this.el["preset-select"];
-      const result = this.loadSampleBench(select.value);
-      if (result.ok) {
-        select.value = "";
-      }
+    this.el["generate-labels"].addEventListener("click", () => {
+      this.generateLabels();
     });
-    this.el["generate-labels"].addEventListener("click", () => this.generateLabels());
     this.el["print-labels"].addEventListener("click", () => {
       if (typeof window !== "undefined" && typeof window.print === "function") {
         window.print();
@@ -120,15 +115,19 @@ class BenchPage {
   }
 
   /**
-   * Fill the sample-bench dropdown from the presets.
+   * Fill the one-click sample bench buttons.
    */
-  fillPresetSelect() {
-    const select = this.el["preset-select"];
-    const options = [make(this.doc, "option", { value: "", text: "Load a sample bench..." })];
-    for (const preset of ChemicalData.presets()) {
-      options.push(make(this.doc, "option", { value: preset.id, text: preset.name }));
-    }
-    select.append(...options);
+  fillPresetChips() {
+    const chips = ChemicalData.presets().map((preset) =>
+      make(this.doc, "button", {
+        class: "preset-chip",
+        type: "button",
+        title: preset.description,
+        text: preset.name,
+        onclick: () => this.loadSampleBench(preset.id),
+      }),
+    );
+    this.el["preset-chips"].replaceChildren(...chips);
   }
 
   /**
@@ -214,13 +213,33 @@ class BenchPage {
   }
 
   /**
+   * Give a count a readable noun.
+   *
+   * :param count: The number.
+   * :param word: The singular noun.
+   * :return: Such as "3 zones" or "1 zone".
+   */
+  static plural(count, word) {
+    return `${count} ${word}${count === 1 ? "" : "s"}`;
+  }
+
+  /**
    * Draw every bench panel from the current store snapshot.
    */
   render() {
     const state = this.store.snapshot();
-    this.el["stat-chemicals"].textContent = String(state.analysis.counts.chemicals);
-    this.el["stat-danger"].textContent = String(state.analysis.counts.danger);
-    this.el["stat-caution"].textContent = String(state.analysis.counts.caution);
+    const { counts, zones } = state.analysis;
+    this.el["stat-chemicals"].textContent = String(counts.chemicals);
+    this.el["stat-danger"].textContent = String(counts.danger);
+    this.el["stat-caution"].textContent = String(counts.caution);
+    this.el["bench-summary"].textContent = counts.chemicals === 0
+      ? "Empty bench"
+      : `${BenchPage.plural(counts.chemicals, "chemical")} \u00b7 ${BenchPage.plural(zones.length, "zone")}`;
+    this.el["risk-summary"].textContent = counts.chemicals === 0
+      ? "\u2014"
+      : counts.flaggedPairs === 0
+        ? "No flagged pairs"
+        : `${counts.danger} danger \u00b7 ${counts.caution} caution`;
     this.renderInventory(state.inventory);
     this.renderRisks(state);
     this.renderZones(state.analysis.zones);
@@ -242,7 +261,7 @@ class BenchPage {
       );
       return;
     }
-    const rows = inventory.map((chemical) => {
+    const rows = inventory.map((chemical, index) => {
       const remove = make(this.doc, "button", {
         class: "button button-quiet",
         type: "button",
@@ -251,13 +270,16 @@ class BenchPage {
         onclick: () => this.removeChemical(chemical.id),
       });
       return make(this.doc, "li", { class: "chem-row" }, [
-        make(this.doc, "div", { class: "chem-main" }, [
-          make(this.doc, "span", { class: "chem-name", text: chemical.name }),
-          make(this.doc, "span", { class: "chem-formula", text: chemical.formula }),
-        ]),
-        make(this.doc, "div", { class: "chem-meta" }, [
-          make(this.doc, "span", { class: `chip chip-${chemical.group}`, text: chemical.groupLabel }),
-          make(this.doc, "p", { class: "chem-hazard", text: chemical.hazard }),
+        make(this.doc, "span", { class: "chem-index", text: String(index + 1).padStart(2, "0") }),
+        make(this.doc, "div", { class: "chem-info" }, [
+          make(this.doc, "div", { class: "chem-main" }, [
+            make(this.doc, "span", { class: "chem-name", text: chemical.name }),
+            make(this.doc, "span", { class: "chem-formula", text: chemical.formula }),
+          ]),
+          make(this.doc, "div", { class: "chem-meta" }, [
+            make(this.doc, "span", { class: `chip chip-${chemical.group}`, text: chemical.groupLabel }),
+            make(this.doc, "p", { class: "chem-hazard", text: chemical.hazard }),
+          ]),
         ]),
         remove,
       ]);
@@ -293,19 +315,22 @@ class BenchPage {
       return;
     }
     const sourceTitles = new Map(SOURCES.map((source) => [source.id, source.title]));
-    const cards = pairs.map((pair) => {
-      const sources = pair.sourceIds.map((id) => sourceTitles.get(id) || id).join("; ");
-      return make(this.doc, "article", { class: `risk-card risk-${pair.level}` }, [
-        make(this.doc, "div", { class: "risk-head" }, [
-          make(this.doc, "span", { class: `risk-badge risk-badge-${pair.level}`, text: pair.level === "danger" ? "DANGER" : "CAUTION" }),
-          make(this.doc, "h3", { class: "risk-title", text: pair.title }),
+    const rows = pairs.map((pair, index) => {
+      const sources = pair.sourceIds.map((id) => sourceTitles.get(id) || id).join(" \u00b7 ");
+      return make(this.doc, "article", { class: `risk-row risk-${pair.level}` }, [
+        make(this.doc, "span", { class: "risk-index", text: String(index + 1).padStart(2, "0") }),
+        make(this.doc, "div", { class: "risk-body" }, [
+          make(this.doc, "div", { class: "risk-head" }, [
+            make(this.doc, "span", { class: `risk-badge risk-badge-${pair.level}`, text: pair.level === "danger" ? "Danger" : "Caution" }),
+            make(this.doc, "h3", { class: "risk-title", text: pair.title }),
+          ]),
+          make(this.doc, "p", { class: "risk-pair", text: `${pair.a.name}  \u00d7  ${pair.b.name}` }),
+          make(this.doc, "p", { class: "risk-guidance", text: pair.guidance }),
+          make(this.doc, "p", { class: "risk-source", text: `Sources: ${sources}` }),
         ]),
-        make(this.doc, "p", { class: "risk-pair", text: `${pair.a.name} + ${pair.b.name}` }),
-        make(this.doc, "p", { class: "risk-guidance", text: pair.guidance }),
-        make(this.doc, "p", { class: "risk-source", text: `Sources: ${sources}` }),
       ]);
     });
-    panel.replaceChildren(...cards);
+    panel.replaceChildren(...rows);
   }
 
   /**
@@ -317,16 +342,19 @@ class BenchPage {
     const grid = this.el["zone-grid"];
     if (zones.length === 0) {
       grid.replaceChildren(
-        make(this.doc, "div", { class: "empty-state" }, [
+        make(this.doc, "div", { class: "empty-state empty-state-dark" }, [
           make(this.doc, "p", { text: "Storage zones appear here once the bench has chemicals." }),
         ]),
       );
       return;
     }
-    const cards = zones.map((zone) => {
+    const cards = zones.map((zone, index) => {
       const items = zone.chemicalNames.map((name) => make(this.doc, "li", { text: name }));
       return make(this.doc, "article", { class: `zone-card tone-${zone.tone}` }, [
-        make(this.doc, "span", { class: "zone-sign", text: zone.sign }),
+        make(this.doc, "div", { class: "zone-top" }, [
+          make(this.doc, "span", { class: "zone-sign", text: zone.sign }),
+          make(this.doc, "span", { class: "zone-index", text: String(index + 1).padStart(2, "0") }),
+        ]),
         make(this.doc, "h3", { class: "zone-name", text: zone.name }),
         make(this.doc, "p", { class: "zone-guidance", text: zone.guidance }),
         make(this.doc, "ul", { class: "zone-list" }, items),
@@ -339,7 +367,7 @@ class BenchPage {
    * Draw the generated label sheet preview.
    *
    * :param labels: Generated labels, or an empty list.
-   * :param benchSize: Number of chemicals on the bench.
+   * @param benchSize: Number of chemicals on the bench.
    */
   renderLabels(labels, benchSize) {
     const panel = this.el["label-panel"];
@@ -368,7 +396,10 @@ class BenchPage {
         make(this.doc, "p", { class: "label-formula", text: label.formula }),
         make(this.doc, "p", { class: "label-group", text: label.groupLabel }),
         make(this.doc, "p", { class: "label-hazard", text: label.hazard }),
-        make(this.doc, "p", { class: "label-foot", text: `BenchShield demo label - ${label.generatedOn}` }),
+        make(this.doc, "div", { class: "label-bottom" }, [
+          make(this.doc, "span", { class: "label-barcode", "aria-hidden": "true" }),
+          make(this.doc, "span", { class: "label-foot", text: `BenchShield demo label \u00b7 ${label.generatedOn}` }),
+        ]),
       ]),
     );
     panel.replaceChildren(...cards);

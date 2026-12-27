@@ -46,6 +46,11 @@ class PickupPage {
     "window-list",
     "stream-count",
     "window-count",
+    "next-window-day",
+    "next-window-date",
+    "next-window-time",
+    "next-window-location",
+    "next-window-slots",
     "caller-link",
     "caller-host",
   ];
@@ -70,7 +75,6 @@ class PickupPage {
    */
   start() {
     this.el["caller-link"].setAttribute("href", this.config.callerUrl);
-    this.el["caller-link"].textContent = `Open ${this.config.callerLabel}`;
     this.el["caller-host"].textContent = new URL(this.config.callerUrl).host;
     this.render();
   }
@@ -111,7 +115,7 @@ class PickupPage {
   }
 
   /**
-   * Draw the stream cards, window cards and their counts.
+   * Draw the stream rows, ticket-style window cards, hero pass and their counts.
    */
   render() {
     const streams = this.store.streams();
@@ -119,35 +123,66 @@ class PickupPage {
     this.el["stream-count"].textContent = String(streams.length);
     this.el["window-count"].textContent = String(windows.length);
 
-    const streamCards = streams.map((stream) =>
-      make(this.doc, "article", { class: "stream-card" }, [
-        make(this.doc, "span", { class: "stream-id", text: stream.id }),
-        make(this.doc, "h3", { text: stream.name }),
-        make(this.doc, "p", { class: "stream-examples", text: `Examples: ${stream.examples}` }),
-        make(this.doc, "p", { class: "stream-rule", text: stream.containerRule }),
-        make(this.doc, "p", { class: "stream-note", text: stream.notes }),
+    const streamRows = streams.map((stream, index) =>
+      make(this.doc, "article", { class: "stream-row" }, [
+        make(this.doc, "span", { class: "stream-index", text: String(index + 1).padStart(2, "0") }),
+        make(this.doc, "div", { class: "stream-head" }, [
+          make(this.doc, "span", { class: "stream-id", text: stream.id }),
+          make(this.doc, "h3", { class: "stream-name", text: stream.name }),
+          make(this.doc, "p", { class: "stream-examples", text: `Examples: ${stream.examples}` }),
+        ]),
+        make(this.doc, "div", { class: "stream-rules" }, [
+          make(this.doc, "p", { class: "stream-rule", text: stream.containerRule }),
+          make(this.doc, "p", { class: "stream-note", text: stream.notes }),
+        ]),
       ]),
     );
-    streamCards.push(
-      make(this.doc, "article", { class: "stream-card stream-card-muted" }, [
-        make(this.doc, "span", { class: "stream-id", text: "not accepted" }),
-        make(this.doc, "h3", { text: STREAM_NOT_ACCEPTED.name }),
-        make(this.doc, "p", { class: "stream-note", text: STREAM_NOT_ACCEPTED.notes }),
+    streamRows.push(
+      make(this.doc, "article", { class: "stream-row stream-row-muted" }, [
+        make(this.doc, "span", { class: "stream-index", text: String(streams.length + 1).padStart(2, "0") }),
+        make(this.doc, "div", { class: "stream-head" }, [
+          make(this.doc, "span", { class: "stream-id", text: "not accepted" }),
+          make(this.doc, "h3", { class: "stream-name", text: STREAM_NOT_ACCEPTED.name }),
+        ]),
+        make(this.doc, "div", { class: "stream-rules" }, [
+          make(this.doc, "p", { class: "stream-note", text: STREAM_NOT_ACCEPTED.notes }),
+        ]),
       ]),
     );
-    this.el["stream-list"].replaceChildren(...streamCards);
+    this.el["stream-list"].replaceChildren(...streamRows);
 
     const windowCards = windows.map((window) =>
       make(this.doc, "article", { class: "window-card", "data-window": window.id }, [
-        make(this.doc, "span", { class: "window-day", text: window.weekday }),
-        make(this.doc, "h3", { text: window.dateLabel }),
+        make(this.doc, "div", { class: "window-top" }, [
+          make(this.doc, "span", { class: "window-day", text: window.weekday }),
+          make(this.doc, "code", { class: "window-id", text: window.id }),
+        ]),
+        make(this.doc, "h3", { class: "window-date", text: window.dateLabel }),
         make(this.doc, "p", { class: "window-time", text: window.time }),
         make(this.doc, "p", { class: "window-location", text: window.location }),
-        make(this.doc, "p", { class: "window-slots", text: `${window.slotsLeft} of ${window.slotsTotal} demo slots open` }),
-        make(this.doc, "code", { class: "window-id", text: window.id }),
+        make(this.doc, "div", { class: "window-foot" }, [
+          make(this.doc, "span", { class: "window-slots", text: `${window.slotsLeft} of ${window.slotsTotal} demo slots open` }),
+          make(this.doc, "span", { class: "window-stamp", text: "Demo" }),
+        ]),
       ]),
     );
     this.el["window-list"].replaceChildren(...windowCards);
+    this.renderNextWindow(windows[0]);
+  }
+
+  /**
+   * Put the next pickup window on the hero pass.
+   *
+   * :param window: The next window, or undefined when none is available.
+   */
+  renderNextWindow(window) {
+    this.el["next-window-day"].textContent = window ? window.weekday : "\u2014";
+    this.el["next-window-date"].textContent = window ? window.dateLabel : "No window available";
+    this.el["next-window-time"].textContent = window ? window.time : "";
+    this.el["next-window-location"].textContent = window ? window.location : "";
+    this.el["next-window-slots"].textContent = window
+      ? `${window.slotsLeft} of ${window.slotsTotal} demo slots open`
+      : "";
   }
 }
 

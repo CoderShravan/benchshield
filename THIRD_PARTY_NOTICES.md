@@ -14,4 +14,16 @@ BenchShield's own code and documentation are MIT licensed (see `LICENSE`). Parts
 
 The full Apache License 2.0 text is included at `tools/agentify/LICENSE` and in each `runtime/LICENSE.txt`. The vendored files are unmodified copies except where a template placeholder was filled by this project (none in the paths above).
 
-No third-party fonts, JavaScript libraries, trackers or CDN assets are loaded by either site. The system font stack is used.
+## Fonts
+
+Both sites bundle local Latin-subset WOFF2 files from Google Fonts under `sites/*/fonts/`, licensed under the SIL Open Font License 1.1. The full license texts are in `sites/*/fonts/licenses/`:
+
+| Font | Files | License |
+| --- | --- | --- |
+| Instrument Serif (regular + italic) | `instrument-serif-400-*.woff2` | SIL OFL 1.1 (`InstrumentSerif-OFL.txt`) |
+| Manrope (variable 400–800) | `manrope-400-800-normal.woff2` | SIL OFL 1.1 (`Manrope-OFL.txt`) |
+| IBM Plex Mono (400, 500, 600) | `ibm-plex-mono-*-normal.woff2` | SIL OFL 1.1 (`IBMPlexMono-OFL.txt`) |
+
+Design references (Behance OPal project `254927067`, Dribbble VineWinner shot `26831415`) were used for visual direction only; no assets, images, logos or copy from them are included. See `docs/DESIGN.md`.
+
+No third-party JavaScript libraries, trackers, images or CDN assets are loaded by either site.

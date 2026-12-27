@@ -9,6 +9,17 @@ Built for the [Cognizant Open Agentic Web Challenge](https://cognizant-agenticwe
 
 ![BenchShield home page](docs/screenshots/benchshield-home.png)
 
+![Harbor EHS Pickup home page](docs/screenshots/ehs-pickup-home.png)
+
+## Design
+
+The UI is an editorial lab-safety product: a dark instrument-console hero with mint signal type over a warm cream paper body, oversized **Instrument Serif** headlines, **Manrope** UI text, **IBM Plex Mono** data labels, pill controls, hairline outline cards and a restrained copper/amber hazard accent. Harbor EHS Pickup uses the same type and spacing with a deep pine + cream-ticket + copper palette.
+
+- **References:** [OPal — Visual Reference Platform](https://www.behance.net/gallery/254927067/OPal-Visual-Reference-Platform-UXUI) (Behance, Anne Kotova) for the dark console, mint display type, outline panels and pill controls; [VineWinner — AI-Powered Wine Website Design](https://dribbble.com/shots/26831415-AI-Powered-Wine-Website-Design-VineWinner) (Dribbble, Phenomenon Studio) for the editorial serif/cream/deep-green pacing and label microtype. Only principles were transferred; no reference assets, images or copy are included.
+- **Fonts:** bundled locally as Latin woff2 subsets under each site's `fonts/` folder (Instrument Serif, Manrope, IBM Plex Mono — SIL OFL 1.1, licenses included), so there are no third-party requests.
+- **UX upgrades:** one-click sample bench chips, live bench/findings summary chips, "Try asking" prompt chips that fill the chat box without sending, a live "next pickup window" ticket on the partner hero, numbered editorial findings and stream rows, print-isolated label sheet, and accessible focus rings/reduced-motion support.
+- Full reference brief, tokens, section anatomy and before/after verification live in [docs/DESIGN.md](docs/DESIGN.md). Before/after captures are in `docs/screenshots/` (`before-*.png` are the pre-redesign baseline).
+
 ## What it demonstrates
 
 | Open Agentic Web capability | Where |
@@ -154,13 +165,14 @@ Once hosted, you may open a PR adding the site to the [Agentic Websites list](ht
 ## Repository layout
 
 ```text
-sites/benchshield/        caller site (index.html, styles.css, site.js, site-actions.js, benchshield_desk.hocon, js/, bridge/, runtime/, tests/)
-sites/ehs-pickup/         partner site (same shape, harbor_ehs_pickup.hocon, bridge/pickup-window.js)
+sites/benchshield/        caller site (index.html, styles.css, fonts/, js/, bridge/, runtime/, tests/, benchshield_desk.hocon)
+sites/ehs-pickup/         partner site (same shape, fonts/, harbor_ehs_pickup.hocon, bridge/pickup-window.js)
 scripts/set_origins.mjs   switch partner/caller origins for deployment
 scripts/dev.mjs           runs both local servers
 tools/agentify/           vendored build/check/serve scripts and templates from cognizant-ai-labs/agentic-web (Apache-2.0)
-docs/                     sources, rule mapping, demo script, submission checklist, screenshots
-.opencode/agents/         project agents: code-optimizer, test-engineer
+docs/                     design system, sources/rule mapping, demo script, submission checklist, before/after screenshots
+.opencode/agents/         code-optimizer, test-engineer, desloppy, frontend-polish
+.opencode/skills/         frontend-design, design-reference-analysis, ux-heuristics-audit, accessibility-audit, responsive-performance
 AGENTS.md                 instructions for coding agents working in this repo
 ```
 
@@ -185,12 +197,24 @@ AGENTS.md                 instructions for coding agents working in this repo
 - [Minimum viable spec README and conformance tooling](https://github.com/cognizant-ai-labs/agentic-web/tree/main/conformance)
 - Chemical safety references: [OSHA Hazard Communication](https://www.osha.gov/hazcom), [NIOSH Pocket Guide](https://www.cdc.gov/niosh/npg/), [NOAA CAMEO Chemicals](https://cameochemicals.noaa.gov/), [PubChem](https://pubchem.ncbi.nlm.nih.gov/). Rule-by-rule mapping is in [docs/SOURCES.md](docs/SOURCES.md).
 
-## Agents in this repo
+## Agents and skills in this repo
 
-- **code-optimizer** (`.opencode/agents/code-optimizer.md`): trims dead code, duplication and fluff without changing behavior, then reruns builds and tests.
-- **test-engineer** (`.opencode/agents/test-engineer.md`): runs the test suites, network/partner checks and conformance where available, probes edge cases and failure paths, and reports evidence without editing source.
+**Agents** (`.opencode/agents/`):
 
-Ask OpenCode to run `code-optimizer` or `test-engineer` as subagents when working in this repo.
+- **code-optimizer**: trims dead code, duplication and fluff without changing behavior, then reruns builds and tests.
+- **test-engineer**: runs the test suites, network/partner checks and conformance where available, probes edge cases and failure paths, and reports evidence without editing source.
+- **desloppy**: finds sloppy/template-generated UI patterns (card soup, amateur art, spacing drift, ugly states, weak hierarchy) and redesigns sections using the reference-informed design system.
+- **frontend-polish**: baselines screenshots, improves the rendered UI with the design skills, keeps only improvements confirmed by re-screenshots, and verifies tests + conformance.
+
+**Skills** (`.opencode/skills/`):
+
+- **frontend-design** — tokens, type pairing, layout rhythm, section recipes, motion and copy rules.
+- **design-reference-analysis** — how to translate Behance/Dribbble references into tokens without copying assets.
+- **ux-heuristics-audit** — 12-point usability and interaction-state audit.
+- **accessibility-audit** — semantics, keyboard, focus, contrast, reduced motion and runtime dialog invariants.
+- **responsive-performance** — mobile layout, local-font/asset budgets, lightweight JS and measured verification.
+
+Ask OpenCode to run any agent as a subagent (for example, "use desloppy to audit the hero and assistant section" or "use frontend-polish to improve the mobile layout").
 
 ## License
 

@@ -11,6 +11,8 @@ const NETWORK_NAME = "benchshield_desk";
 globalThis.document = StubDocument.fromHtml(await readFile(new URL("../index.html", import.meta.url), "utf8"), `${BASE}/`);
 const { App } = await import("../js/app.js");
 const { AssistantMount } = await import("../site.js");
+const { SITE_CONFIG } = await import("../js/site-config.js");
+const PARTNER_ORIGIN = new URL(SITE_CONFIG.partnerUrl).origin;
 
 const pageActions = [];
 const { registerActions } = await import("../site-actions.js");
@@ -49,7 +51,7 @@ test("network file validates and starts at the manifest front agent", () => {
   assert.deepEqual(validateNetwork(network).errors, []);
   assert.equal(network.findFrontMan(), manifest.networks[0].front_man);
   assert.equal(manifest.peer_policy.mode, "closed");
-  assert.deepEqual(manifest.allowed_peers, ["http://localhost:8081"]);
+  assert.deepEqual(manifest.allowed_peers, [PARTNER_ORIGIN]);
   assert.ok(config.tools.length >= 2, "the network has a front agent and a specialist");
   assert.ok(!JSON.stringify(config).includes("make up a realistic response"));
 });
@@ -95,8 +97,8 @@ test("get_bench_state returns plain, fresh state with catalog and page facts", (
   assert.ok(state.analysis.pairs.length > 0);
   assert.ok(state.analysis.zones.length > 0);
   assert.match(state.today.iso, /^\d{4}-\d{2}-\d{2}$/);
-  assert.equal(state.pageFacts.partnerLabel, "Harbor EHS Pickup");
-  assert.equal(state.pageFacts.partnerNetworkUrl, "http://localhost:8081/harbor_ehs_pickup");
+  assert.equal(state.pageFacts.partnerLabel, SITE_CONFIG.partnerLabel);
+  assert.equal(state.pageFacts.partnerNetworkUrl, SITE_CONFIG.partnerNetworkUrl);
   assert.deepEqual(JSON.parse(JSON.stringify(state)), state);
   const again = pageByName.get("get_bench_state").execute();
   assert.notEqual(again, state);
@@ -157,11 +159,12 @@ test("manual controls call the same page methods", () => {
   firstRemove.dispatch("click");
   assert.equal(App.page.getState().inventory.length, before - 1);
 
-  const presetSelect = document.getElementById("preset-select");
-  presetSelect.value = "solvent-shelf";
-  document.getElementById("load-preset").dispatch("click");
+  const presetChips = buttonsUnder(document.getElementById("preset-chips"));
+  assert.equal(presetChips.length, 3);
+  const solventChip = presetChips.find((button) => button.textContent === "Solvent shelf");
+  assert.ok(solventChip, "the Solvent shelf sample chip is rendered");
+  solventChip.dispatch("click");
   assert.deepEqual(App.page.getState().inventory.map((chemical) => chemical.id), ["acetone", "hexane", "dichloromethane", "nitric-acid"]);
-  assert.equal(presetSelect.value, "");
 
   const beforeBad = App.page.getState().version;
   const result = App.page.addChemical("unobtainium");

@@ -33,6 +33,7 @@ export class AssistantMount {
       AssistantMount.engine = booted.engine;
       AssistantMount.defaultConsent = booted.engine.onConsent;
       booted.engine.onConsent = AssistantMount.consent;
+      AssistantMount.bindPrompts();
       const needsKey = AssistantMount.needsKey(booted.engine);
       status.textContent = needsKey
         ? "Assistant needs your AI provider key. Add it in AI model settings below, or browse the streams and windows without a key."
@@ -59,6 +60,24 @@ export class AssistantMount {
     return !engine.mockLLM
       && !engine.publisherFundedLLM
       && (!engine.byokKey || engine.byokKey === "demo");
+  }
+
+  /**
+   * Let "Try asking" chips fill the chat box and focus it. They never send on their own:
+   * the visitor still chooses to press Send, and can edit the question first.
+   */
+  static bindPrompts() {
+    for (const chip of document.querySelectorAll(".prompt-chip[data-prompt]")) {
+      chip.addEventListener("click", () => {
+        const input = document.querySelector("#ns-input");
+        if (!input) {
+          return;
+        }
+        input.value = chip.dataset.prompt || "";
+        input.dispatchEvent(new Event("input", { bubbles: true }));
+        input.focus();
+      });
+    }
   }
 
   /**
