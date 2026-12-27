@@ -73,4 +73,4 @@ Behaviour coverage preserves the pre-redesign baseline: default bench, all three
 ## Pending owner approval
 
 - Visual snapshot baselines under `tests/ui.spec.js-snapshots/` are **not** committed. Approve the new look first, then generate/commit baselines from a settled page capture.
-- No push or deployment has been done.
+- Push/deployment: local `main` was fast-forwarded to this branch, but pushing to GitHub was rejected because the stored GitHub OAuth App credential lacks `workflow` scope for `.github/workflows/ui-tests.yml`. No remote branch or Render deployment was updated. After granting `workflow` scope (or pushing from an account/UI with permission), push `main`; Render auto-deploys both sites on pushes to `main`.
