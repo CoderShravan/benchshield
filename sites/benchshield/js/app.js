@@ -260,7 +260,6 @@ class BenchPage {
    * :param state: The store snapshot.
    */
   renderPreview(state) {
-    const panel = this.el["preview-title"];
     const top = state.analysis.pairs[0];
     if (state.inventory.length === 0) {
       this.el["preview-rule"].textContent = "preview";
@@ -269,7 +268,7 @@ class BenchPage {
       this.el["preview-guidance"].textContent = "The first flagged pair for the current bench appears here as you add chemicals.";
       this.el["preview-level"].textContent = "Preview";
       this.el["preview-level"].className = "severity severity-neutral";
-      this.el["preview-sources"].textContent = "Encoded rules for 19 chemicals";
+      this.el["preview-sources"].textContent = `Encoded rules for ${ChemicalData.catalog().length} chemicals`;
       return;
     }
     if (!top) {
@@ -290,7 +289,6 @@ class BenchPage {
     this.el["preview-level"].textContent = top.level === "danger" ? "Danger" : "Caution";
     this.el["preview-level"].className = `severity severity-${top.level}`;
     this.el["preview-sources"].textContent = `Sources: ${top.sourceIds.map((id) => titles.get(id) || id).join("; ")}`;
-    panel.dataset.level = top.level;
   }
 
   /**

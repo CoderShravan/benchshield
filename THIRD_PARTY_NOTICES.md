@@ -20,11 +20,11 @@ Both sites bundle local Latin-subset WOFF2 files from Google Fonts under `sites/
 
 | Font | Files | License |
 | --- | --- | --- |
-| Instrument Serif (regular + italic) | `instrument-serif-400-*.woff2` | SIL OFL 1.1 (`InstrumentSerif-OFL.txt`) |
-| Manrope (variable 400–800) | `manrope-400-800-normal.woff2` | SIL OFL 1.1 (`Manrope-OFL.txt`) |
-| IBM Plex Mono (400, 500, 600) | `ibm-plex-mono-*-normal.woff2` | SIL OFL 1.1 (`IBMPlexMono-OFL.txt`) |
+| Barlow Semi Condensed (600, 700) | `barlow-semi-condensed-*-normal.woff2` | SIL OFL 1.1 (`BarlowSemiCondensed-OFL.txt`) |
+| IBM Plex Sans (400, 500) | `ibm-plex-sans-*-normal.woff2` | SIL OFL 1.1 (`IBMPlexSans-OFL.txt`) |
+| IBM Plex Mono (400, 500) | `ibm-plex-mono-*-normal.woff2` | SIL OFL 1.1 (`IBMPlexMono-OFL.txt`) |
 
-Design references (Behance OPal project `254927067`, Dribbble VineWinner shot `26831415`) were used for visual direction only; no assets, images, logos or copy from them are included. See `docs/DESIGN.md`.
+The owner-supplied `benchshield-ui` skill is the current design system (see `docs/DESIGN.md`). Earlier reference notes (Behance OPal project `254927067`, Dribbble VineWinner shot `26831415`) were used for direction at that stage only; no assets, images, logos or copy from them are included.
 
 `.opencode/skills/web-design-guidelines/` is a copy of Vercel's `web-design-guidelines` skill (`SKILL.md` + bundled `references/command.md`, pinned by the skill to `vercel-labs/web-interface-guidelines` commit `434b7f91364665f2f733b310ec54809bf8f37937`) from `vercel-labs/agent-skills`; see the upstream repositories for license/attribution.
 

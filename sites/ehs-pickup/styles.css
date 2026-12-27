@@ -60,6 +60,22 @@
   --radius-control: 4px;
   --radius-panel: 8px;
   --content: 1200px;
+  --ink-soft: var(--ink-soft);
+  --paper-alt: var(--paper-alt);
+  --signal-hover: var(--signal-hover);
+  --surface-hover: var(--surface-hover);
+  --chip-hover: var(--chip-hover);
+  --on-dark-muted: var(--on-dark-muted);
+  --ok-soft: var(--ok-soft);
+  --ok-ink: var(--ok-ink);
+  --danger-soft: var(--danger-soft);
+  --danger-ink: var(--danger-ink);
+  --signal-soft: var(--signal-soft);
+  --surface-subtle: var(--surface-subtle);
+  --border-strong: var(--border-strong);
+  --empty-border: var(--empty-border);
+  --scrim: var(--scrim);
+  --on-dark-fill: var(--on-dark-fill);
 }
 
 *,
@@ -203,7 +219,10 @@ svg {
 .site-header nav a {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  min-width: 44px;
   min-height: 44px;
+  padding: 0 6px;
   color: var(--surface);
   font-size: 16px;
   text-decoration: none;
@@ -231,7 +250,7 @@ svg {
 }
 
 .header-action:hover {
-  background: #F2C200;
+  background: var(--signal-hover);
   text-decoration: none;
 }
 
@@ -257,7 +276,7 @@ svg {
 }
 
 .button:hover:not(:disabled) {
-  background: #E8E5DC;
+  background: var(--surface-hover);
   text-decoration: none;
 }
 
@@ -268,7 +287,7 @@ svg {
 }
 
 .button-primary:hover:not(:disabled) {
-  background: #F2C200;
+  background: var(--signal-hover);
 }
 
 .button-secondary {
@@ -310,13 +329,13 @@ svg {
   margin-bottom: 24px;
   font-size: 18px;
   line-height: 1.55;
-  color: #303336;
+  color: var(--ink-soft);
 }
 
 .hero-note {
   max-width: 52ch;
   margin-top: 16px;
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.5;
   color: var(--muted);
 }
@@ -382,7 +401,7 @@ svg {
 
 .pass-location {
   font-size: 16px;
-  color: #303336;
+  color: var(--ink-soft);
 }
 
 .pass-foot {
@@ -409,7 +428,7 @@ svg {
 }
 
 .section-alt {
-  background: #ECE9E2;
+  background: var(--paper-alt);
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
 }
@@ -425,7 +444,7 @@ svg {
 
 .section-head p {
   max-width: 76ch;
-  color: #303336;
+  color: var(--ink-soft);
 }
 
 .section-meta {
@@ -440,7 +459,7 @@ svg {
 .fine-print {
   max-width: 82ch;
   margin-top: 16px;
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.5;
   color: var(--muted);
 }
@@ -484,7 +503,7 @@ svg {
 }
 
 .stream-examples {
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.5;
   color: var(--muted);
 }
@@ -501,7 +520,7 @@ svg {
 }
 
 .stream-note {
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.5;
   color: var(--muted);
 }
@@ -577,7 +596,7 @@ svg {
 
 .window-location {
   margin-bottom: 12px;
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.5;
   color: var(--muted);
 }
@@ -623,7 +642,7 @@ svg {
 
 .how-intro {
   max-width: 66ch;
-  color: #303336;
+  color: var(--ink-soft);
 }
 
 .steps {
@@ -660,7 +679,7 @@ svg {
 }
 
 .steps div {
-  color: #303336;
+  color: var(--ink-soft);
 }
 
 .disclosure-box {
@@ -668,7 +687,7 @@ svg {
   padding: 16px;
   background: var(--surface);
   border: 1px solid var(--ink);
-  border-left: 6px solid var(--signal);
+  border-left: 4px solid var(--ink);
   border-radius: var(--radius-control);
 }
 
@@ -683,7 +702,7 @@ svg {
 }
 
 .disclosure-box li {
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.55;
 }
 
@@ -707,9 +726,9 @@ svg {
 
 .how-details p {
   margin-top: 8px;
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.55;
-  color: #303336;
+  color: var(--ink-soft);
 }
 
 .caller-panel {
@@ -756,7 +775,7 @@ svg {
 .caller-desc {
   margin-bottom: 16px;
   font-size: 16px;
-  color: #303336;
+  color: var(--ink-soft);
 }
 
 .caller-facts {
@@ -768,7 +787,7 @@ svg {
 .caller-facts li {
   padding: 8px 0;
   border-top: 1px solid var(--line);
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.5;
   color: var(--muted);
 }
@@ -779,7 +798,7 @@ svg {
 
 .demo-note {
   margin-top: 12px;
-  font-size: 14px;
+  font-size: 16px;
   color: var(--muted);
 }
 
@@ -793,16 +812,20 @@ svg {
 }
 
 .source-list li {
-  padding: 12px 0;
+  padding: 4px 0 12px;
   border-bottom: 1px solid var(--line);
   font-size: 16px;
 }
 
 .source-list a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font-weight: 500;
 }
 
 .source-list span {
+  display: block;
   color: var(--muted);
 }
 
@@ -841,14 +864,14 @@ svg {
 
 .state-list dd {
   margin-bottom: 12px;
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.5;
-  color: #303336;
+  color: var(--ink-soft);
 }
 
 .assistant-note {
   margin-bottom: 12px;
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.5;
   color: var(--muted);
 }
@@ -893,7 +916,7 @@ svg {
 }
 
 .prompt-chip:hover {
-  background: #E4E0D6;
+  background: var(--chip-hover);
   border-color: var(--ink);
 }
 
@@ -968,13 +991,31 @@ svg {
 #agent-app button {
   margin: 0;
   border-radius: var(--radius-control);
-  min-height: 40px;
+  min-height: 44px;
   font-family: var(--sans);
   font-weight: 500;
   cursor: pointer;
 }
 
 #agent-app .ns-inputbar button {
+  min-height: 44px;
+}
+
+#agent-app details > summary {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+}
+
+#agent-app input:not([type="checkbox"]):not([type="radio"]),
+#agent-app select {
+  min-height: 44px;
+}
+
+#agent-app .ns-settings-body a {
+  display: inline-flex;
+  align-items: center;
   min-height: 44px;
 }
 
@@ -988,11 +1029,11 @@ svg {
 }
 
 #agent-app .ns-w-choice:disabled:hover {
-  background: #FAF9F6;
+  background: var(--surface-subtle);
 }
 
 #agent-app .ns-consent {
-  background: #FFF4CC;
+  background: var(--signal-soft);
   border-radius: var(--radius-control);
 }
 
@@ -1028,7 +1069,7 @@ body > dialog {
 }
 
 body > dialog::backdrop {
-  background: rgba(20, 23, 26, 0.55);
+  background: var(--scrim);
 }
 
 body > dialog h2 {
@@ -1082,18 +1123,18 @@ body > dialog button.assistant-decline {
   display: block;
   margin-top: 2px;
   font-size: 14px;
-  color: #D0CEC7;
+  color: var(--on-dark-muted);
 }
 
 .footer-meta {
   font-family: var(--mono);
   font-size: 14px;
-  color: #D0CEC7;
+  color: var(--on-dark-muted);
 }
 
 .footer-meta code {
   padding: 1px 4px;
-  background: rgba(255, 255, 255, 0.12);
+  background: var(--on-dark-fill);
   color: var(--surface);
 }
 
@@ -1106,6 +1147,8 @@ body > dialog button.assistant-decline {
 .footer-links a {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  min-width: 44px;
   min-height: 44px;
   color: var(--surface);
   font-size: 16px;
@@ -1152,7 +1195,7 @@ body.pickup-window main {
 .window-tag {
   font-family: var(--mono);
   font-size: 14px;
-  color: #D0CEC7;
+  color: var(--on-dark-muted);
 }
 
 body.pickup-window .window-intro {
@@ -1175,7 +1218,7 @@ body.pickup-window .window-intro h1 {
 
 body.pickup-window .window-intro p:last-child {
   font-size: 16px;
-  color: #303336;
+  color: var(--ink-soft);
 }
 
 body.pickup-window .window-card {
@@ -1194,7 +1237,7 @@ body.pickup-window .window-card h2 {
 body.pickup-window .window-card p {
   margin-bottom: 8px;
   font-size: 16px;
-  color: #303336;
+  color: var(--ink-soft);
 }
 
 body.pickup-window .window-note {
@@ -1218,7 +1261,7 @@ body.pickup-window input {
   min-height: 44px;
   padding: 8px 12px;
   background: var(--surface);
-  border: 1px solid #9C998F;
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius-control);
   color: var(--ink);
   font: 16px var(--sans);
@@ -1226,7 +1269,7 @@ body.pickup-window input {
 
 body.pickup-window input[aria-invalid="true"] {
   border-color: var(--danger);
-  background: #F8E6E4;
+  background: var(--danger-soft);
 }
 
 body.pickup-window .field-error {

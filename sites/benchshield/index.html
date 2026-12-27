@@ -43,7 +43,7 @@
           </div>
 
           <div class="hero-preview">
-            <div class="hazard-frame" aria-labelledby="preview-label">
+            <div class="hazard-frame" role="region" aria-labelledby="preview-label">
               <div class="preview-head">
                 <span class="preview-mark" aria-hidden="true">!</span>
                 <span id="preview-label" class="preview-label">Reaction preview</span>
@@ -177,16 +177,17 @@
             <div class="disclosure-box">
               <h3>What is sent where</h3>
               <ul>
-                <li><strong>To the partner:</strong> a short request text naming stream ids, container count, total litres and a pickup window id. Request text is <strong>not filtered</strong>; read it on the consent card. The assistant is told to keep it under 140 characters and never include personal details.</li>
+                <li><strong>To the partner:</strong> the full request text is sent to the partner and is <strong>not filtered</strong>; read it on the consent card. The assistant is told to keep it under 140 characters and name only stream ids, container count, total litres and a pickup window id, never personal details.</li>
                 <li><strong>To your LLM provider:</strong> your chat messages, the bench data the assistant reads, and any consent or tool results the turn needs. Your API key is sent only to the provider you choose.</li>
-                <li><strong>Typed only in the partner's window:</strong> your name, email and room. They are not returned to this page or the assistant.</li>
+                <li><strong>Typed only in the partner's window:</strong> your name, email and room. They are not returned to this page, the assistant or its model.</li>
+                <li><strong>Timing:</strong> the calling chat has a 90-second turn budget. Only the consent card pauses it; the Open prompt and time spent in the partner window count against it, so complete the pickup promptly.</li>
                 <li><strong>Demo:</strong> Harbor EHS Pickup is fictional. No real pickup is scheduled, no fee is charged and no email is sent.</li>
               </ul>
             </div>
 
             <details class="pickup-details">
-              <summary>Timing and limits</summary>
-              <p>The calling chat has a 90-second turn budget. Only the consent card pauses it; the Open prompt and time spent in the partner window count against it, so complete the pickup promptly. If the turn times out after you confirm, nothing durable was recorded. Each message can call a partner network once. The window closes as soon as you confirm or cancel.</p>
+              <summary>Other limits</summary>
+              <p>The window closes as soon as you confirm or cancel. Each message can call a partner network once. If the turn times out after you confirm, nothing durable was recorded.</p>
             </details>
           </div>
 

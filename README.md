@@ -25,12 +25,12 @@ Both sites are static Render services built by `render.yaml` + `scripts/render_b
 
 ## Design
 
-The UI is an editorial lab-safety product: a dark instrument-console hero with mint signal type over a warm cream paper body, oversized **Instrument Serif** headlines, **Manrope** UI text, **IBM Plex Mono** data labels, pill controls, hairline outline cards and a restrained copper/amber hazard accent. Harbor EHS Pickup uses the same type and spacing with a deep pine + cream-ticket + copper palette.
+The UI follows the owner-supplied **`benchshield-ui`** design system: a calm lab safety manual and hazard signage feel. Plain `#F4F3EE` paper, `#FFFFFF` panels with 1px `#D6D4CB` borders, `#14171A` ink bands, a `#FFCC00` signal accent as fills/frames only, and **Barlow Semi Condensed** headings with **IBM Plex Sans** body text and **IBM Plex Mono** data labels (all bundled locally as OFL WOFF2, no third-party requests).
 
-- **References:** [OPal — Visual Reference Platform](https://www.behance.net/gallery/254927067/OPal-Visual-Reference-Platform-UXUI) (Behance, Anne Kotova) for the dark console, mint display type, outline panels and pill controls; [VineWinner — AI-Powered Wine Website Design](https://dribbble.com/shots/26831415-AI-Powered-Wine-Website-Design-VineWinner) (Dribbble, Phenomenon Studio) for the editorial serif/cream/deep-green pacing and label microtype. Only principles were transferred; no reference assets, images or copy are included.
-- **Fonts:** bundled locally as Latin woff2 subsets under each site's `fonts/` folder (Instrument Serif, Manrope, IBM Plex Mono — SIL OFL 1.1, licenses included), so there are no third-party requests.
-- **UX upgrades:** one-click sample bench chips, live bench/findings summary chips, "Try asking" prompt chips that fill the chat box without sending, a live "next pickup window" ticket on the partner hero, numbered editorial findings and stream rows, print-isolated label sheet, and accessible focus rings/reduced-motion support.
-- Full reference brief, tokens, section anatomy and before/after verification live in [docs/DESIGN.md](docs/DESIGN.md). Before/after captures are in `docs/screenshots/` (`before-*.png` are the pre-redesign baseline).
+- **Signature element:** one thick `--signal` hazard-label frame around the live reaction preview in the BenchShield hero, echoed on printable 7:5 labels.
+- **Layout:** wordmark header with four anchors and one action; two-column hero with one primary action; bench with counters on top, inventory left, findings right (danger first, text + icon severity); storage plan as a bordered cabinet grid of labelled compartments; pickups as a compact 3-step sequence beside the partner panel with visible data-disclosure; assistant setup/conversation/error guidance around the unchanged runtime; plain source lists.
+- No gradients, blur, glows, blobs, pill eyebrows, italic accent words or card shadows.
+- Full tokens, anatomy, protected contracts and verification: [docs/DESIGN.md](docs/DESIGN.md). Before/after screenshots at 360/768/1440: `docs/screenshots/ui-redesign/`.
 
 ## What it demonstrates
 
@@ -259,7 +259,7 @@ AGENTS.md                 instructions for coding agents working in this repo
 - **ux-heuristics-audit** — 12-point usability and interaction-state audit.
 - **accessibility-audit** — semantics, keyboard, focus, contrast, reduced motion and runtime dialog invariants.
 - **responsive-performance** — mobile layout, local-font/asset budgets, lightweight JS and measured verification.
-- **benchshield-ui** — owner-supplied product design system and guardrails for BenchShield UI/CSS/layout/copy changes (tokens, type, hazard-label frame, prohibited visual patterns, protected safety/agent contracts, states and accessibility). It takes precedence for BenchShield visual work; the current live UI has not yet been migrated to it.
+- **benchshield-ui** — owner-supplied product design system and guardrails for BenchShield UI/CSS/layout/copy changes (tokens, type, hazard-label frame, prohibited visual patterns, protected safety/agent contracts, states and accessibility). It takes precedence for BenchShield visual work; the `ui-redesign` branch migrates the UI to it (the live Render deployment keeps the previous design until this branch is approved and deployed).
 - **web-design-guidelines** — Vercel Web Interface Guidelines review snapshot (`.opencode/skills/web-design-guidelines/`), used by `ui-reviewer` and Phase 4 verification.
 
 Ask OpenCode to run any agent as a subagent (for example, "use desloppy to audit the hero and assistant section" or "use frontend-polish to improve the mobile layout").

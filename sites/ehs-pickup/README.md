@@ -17,7 +17,7 @@ Open <http://localhost:8081/>. Use the host name `localhost` while the caller us
 ```text
 index.html                    page markup, prompt chips and assistant mount
 styles.css                    design tokens, site styles, pickup-window layout, assistant overrides
-fonts/                        bundled Instrument Serif, Manrope, IBM Plex Mono (OFL, licenses included)
+fonts/                        bundled Barlow Semi Condensed, IBM Plex Sans, IBM Plex Mono (OFL, licenses included)
 site.js                       mounts the assistant, consent-card focus handling and prompt chips
 site-actions.js               local page action (get_pickup_state)
 js/app.js                     App.page, DOM rendering of streams and windows

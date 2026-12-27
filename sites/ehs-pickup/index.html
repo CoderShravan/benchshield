@@ -104,7 +104,7 @@
             <div class="disclosure-box">
               <h3>What this demo partner sees and does not see</h3>
               <ul>
-                <li>It cannot see the caller's chat history, API key, bench inventory or the visitor details typed in its request window.</li>
+                <li>It cannot see the calling site's chat history, API key or bench inventory. It receives only the request text the assistant sends after the visitor allows it. The visitor's name, email and room are typed in this site's own window; they stay on this origin and are not returned to the calling chat or its model.</li>
                 <li>Its only write is <code>request_pickup</code>, confirmed in this site's own window. The caller's runtime closes that window as soon as the action resolves, so the chat carries the reference.</li>
                 <li>The calling chat has a 90-second turn budget. Only the consent card pauses it; the Open prompt and the request form count against it, so complete the pickup promptly.</li>
                 <li>No real collection, payment or email happens. Everything resets when the window closes.</li>

@@ -17,7 +17,7 @@ Open <http://127.0.0.1:8080/>. The bench, plan and labels work with no key. For 
 ```text
 index.html                    page markup, prompt chips and assistant mount
 styles.css                    design tokens, site styles + assistant layout/overrides
-fonts/                        bundled Instrument Serif, Manrope, IBM Plex Mono (OFL, licenses included)
+fonts/                        bundled Barlow Semi Condensed, IBM Plex Sans, IBM Plex Mono (OFL, licenses included)
 site.js                       mounts the assistant, consent-card focus handling and prompt chips
 site-actions.js               page action definitions wrapping App.page
 js/app.js                     App.page, DOM rendering and control handlers

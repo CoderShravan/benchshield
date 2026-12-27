@@ -1,57 +1,61 @@
-# Design system and reference brief
+# Design system
 
-BenchShield is an editorial lab-safety product, not a generic SaaS dashboard. The redesign translates two references into a shared design language for the caller site and a sibling palette for the partner site.
+BenchShield follows the owner-supplied **`benchshield-ui`** skill (`.opencode/skills/benchshield-ui/SKILL.md`). Where other design notes disagree, `benchshield-ui` wins.
 
-## References and what was taken
+## Feel and purpose
 
-| Reference | Observed | Adopted here | Rejected |
-| --- | --- | --- | --- |
-| **OPal — Visual Reference Platform** (Behance project `254927067`, UX/UI by Anne Kotova; viewed via its embed cover and public description) | Near-black/charcoal canvas, oversized mint/sage display lettering, thin-outline rounded UI panels, pill toggles, calm density, muted organic marbling | Dark console hero, mint signal type, outline cards in the dark storage-plan band, pill buttons and chips, abstract chemical-bloom SVG preview, layered dark cards with hairline borders | Full-dark UI everywhere, accordion-heavy navigation, hiding safety guidance inside collapsed panels |
-| **VineWinner — AI-Powered Wine Website Design** (Dribbble shot `26831415`, Phenomenon Studio; page is bot-protected, direction observed from the shot's search/directory write-ups) | Oversized classical serif display, cream paper against deep green/burgundy, wine-label microtype, restrained metallic accent, layered product hero | Instrument Serif headlines with italic emphasis words, warm cream canvas, deep ink/pine fields, copper/amber caution accents, label cards with mono codes and barcode strips, ticket-style pickup pass | Wine/product photography, luxury-only language, photo-led scrolling |
+Students, lab and makerspace users checking which chemicals must not be stored or mixed. The page's one job: add chemicals, see conflicts, act on them. Feel: a well-made lab safety manual and hazard signage — calm, exact, readable. The earlier editorial reference exercise (OPal / VineWinner) is archived in git history; the live visual direction is now this lab-safety system.
 
-No external images, logos or screenshots from the references are used. All art is inline SVG/CSS.
+## Tokens (defined once per site's `styles.css`)
 
-## Tokens
-
-Both sites share type, spacing, radius and button language; the palettes differ by brand role.
-
-| Role | BenchShield (caller) | Harbor EHS Pickup (partner) |
+| Token | Value | Use |
 | --- | --- | --- |
-| Dark field / ink | `#0c1716` (`--ink-900`), `#081210` deep, `#1b3531` hover | `#0b2622` (`--pine-900`), `#061714` deep, `#1a4a42` hover |
-| Paper canvas | `#f2ecdf` (`--paper`), `#faf7f0` cards, `#e7dfcf` tint | `#f3eee3` (`--paper`), `#fbf8f1` cards, `#e6dfd0` tint |
-| Signal | `#b8e6d8` mint on dark, `#176055` ink on paper | `#c7e7d6` sage on dark, `#155e4a` ink on paper |
-| Warm accent | Copper `#d98a3a`, amber `#f2b544`, danger `#c2412d` | Copper `#d98a3a`, gold `#f0c88b` on dark, danger `#b43725` |
-| Text | `#0c1716` primary, `#586560` muted | `#0b2622` primary, `#5a6761` muted |
+| `--ink` | `#14171A` | text, header/footer bands, control borders |
+| `--paper` | `#F4F3EE` | page background, quiet fills |
+| `--surface` | `#FFFFFF` | working panels, labels, form fields |
+| `--line` | `#D6D4CB` | 1px borders and dividers |
+| `--muted` | `#55595E` | secondary text and meta |
+| `--signal` | `#FFCC00` | brand accent: fills and frames only, never text on light |
+| `--danger` | `#B3261E` | danger findings and errors only |
+| `--caution` | `#8A5300` | caution findings only |
+| `--ok` | `#1E6B45` | confirmed-safe/success states only |
 
-Shape: 24–28px dark card radius, 18–20px panels, 10–12px controls, pill buttons/chips, hairline borders (`rgba(16,28,27,.13)` / `rgba(255,255,255,.12)`). Elevation comes from planes and a single soft card shadow, not stacked drop shadows.
+Type (bundled locally as Latin-subset OFL WOFF2 under `sites/*/fonts/`; same families as the skill's Google Fonts list, with no third-party requests):
 
-Type (bundled locally under each site's `fonts/`, Latin woff2 subsets, OFL):
+- **Barlow Semi Condensed** 600/700 — headings
+- **IBM Plex Sans** 400/500 — body and UI (16px minimum)
+- **IBM Plex Mono** 400/500 — formulas, rule ids, quantities, meta labels
 
-- **Instrument Serif** 400 regular + italic — display/headlines only, `clamp(2.15rem, 4.1vw, 3.5rem)` section heads, up to ~5.5rem hero.
-- **Manrope** 400–800 variable — body 15.5px, UI controls 12–14px, buttons 13.5px/700.
-- **IBM Plex Mono** 400–600 — eyebrows, formulas, codes, meta labels, uppercase tracking 0.1–0.15em.
+Scale: 14, 16, 18, 24, 32, 56px (hero 40px on phones). Spacing: 4, 8, 12, 16, 24, 32, 48, 80px. Radius: 4px controls, 8px panels. Max width 1200px, 12-column grid, 16px phone gutter.
 
-## Page anatomy
+## Signature element and prohibitions
 
-**BenchShield (caller):** dark sticky header → dark hero with console reaction preview + live stats → cream paper chapter 01 inventory + findings (preset chips replace the old dropdown+button) → dark chapter 02 storage plan (outline zone cards) → chapter 03 labels (printable label cards with barcode strip) → dark chapter 04 partner handoff with steps rail and glass partner card → sources → tinted chapter 05 assistant with "Try asking" prompt chips → dark footer.
+- One **hazard label frame** — a thick `--signal` rule around the live reaction preview in the BenchShield hero, echoed as the thick border on printable labels. Used nowhere else. The hero preview updates from the current bench's first (danger-first) finding.
+- No gradients, glass blur, glows, blobs, drop shadows on every card, rows of identical icon-title-text cards, pill eyebrows, italic accent words in headings, emoji/arrow glyph icons, stock/AI imagery, fake claims or extra animation beyond 160ms state feedback.
 
-**Harbor EHS Pickup (partner):** dark pine header → dark hero with cream ticket "Next demo window" (live date from `PickupSchedule`) and hero stats → editorial stream rows (numbered, two-column rules) → tinted window tickets → dark "How it links" steps + caller glass card → demo terms and sources → tinted assistant section with prompt chips → dark footer.
+## Page anatomy (BenchShield caller)
 
-## UX improvements over the previous build
+1. **Header** — "BenchShield" wordmark, four anchors (Bench, Plan, Labels, Pickup), one action ("Ask the assistant"). No monogram.
+2. **Hero** — two columns: headline, one sentence, one primary button; live reaction preview in the yellow hazard-label frame. Counters moved out.
+3. **Bench** — counters row, inventory panel left and findings panel right, danger findings first with icon + text severity labels, plain refusal/empty notes; stacked on phones.
+4. **Storage plan** — a bordered cabinet grid with labelled compartments (shelf-line list), not feature cards.
+5. **Labels** — 7:5 sticker-proportion cards with yellow frame, printable via isolated print stylesheet at 100% scale.
+6. **Pickup** — compact 3-step sequence beside the Harbor EHS Pickup panel; visible disclosure of what is sent to the partner and LLM provider, that request text is not filtered, and what is typed only in the partner window; timing/limits in a disclosure. Partner host is derived from configured URL (no localhost fallback).
+7. **Sources** — plain reference list.
+8. **Assistant** — setup/conversation/error explanation beside the unchanged runtime mount; prompt starters fill `#ns-input` without sending.
+9. **Footer** — ink band with wordmark, "Open Agentic Web demo" wording, network id and demo disclaimer.
 
-- Preset sample benches are one-click chips with tooltips instead of a second select + Load button; the chemical select stays for catalog adds.
-- Live summary chips (`bench-summary`, `risk-summary`) replace the hard-coded "Sample bench loaded" label.
-- "Try asking" prompt chips fill `#ns-input` and focus it without sending, so visitors can edit before pressing Send.
-- Partner hero shows the actual next pickup window instead of static cards.
-- Numbered editorial findings and stream rows remove card-soup repetition; empty and refusal states keep explicit next actions.
-- Focus rings, footer/meta contrast, zone sign text and 140-character/90-second/privacy copy were corrected alongside the visual work.
+Harbor EHS Pickup uses the same tokens/fonts with its own plain list of accepted streams, schedule rows, pickup steps, limits and assistant states.
 
-## Verification
+## Protected contracts
 
-- `npm test` — 40 passed, 0 failed.
-- `npm run check:networks` — both networks OK, no warnings.
-- Official local conformance check — PASS on both sites (real model request skipped without a key).
-- Real-browser checks via headless Chrome CDP: no horizontal overflow at 390px (`scrollWidth == 390`) or 1440px; preset chip click updates counts/findings; label generation renders 6 labels and enables Print; prompt chips fill `#ns-input`; partner windows render 4 tickets and the hero pass shows the next window; no JS console errors.
-- Before/after screenshots: `docs/screenshots/before-*.png` (pre-redesign) vs `benchshield-home.png`, `benchshield-full.png`, `benchshield-mobile.png`, `benchshield-labels.png`, `ehs-pickup-home.png`, `ehs-pickup-full.png`, `ehs-pickup-mobile.png`.
-- Production-origin round trip tested in a temp copy: `set_origins --caller https://benchshield.pages.dev --peer https://harbor-ehs.pages.dev`, rebuild, `npm test` (40 pass) and `check:networks` OK with the production URLs.
-- Live Render deployment (27 Dec 2026): https://benchshield-ryju.onrender.com/ and https://harbor-ehs-pickup-ryju.onrender.com/ are live; official conformance check on the deployed caller URL returned **PASS** (real model request skipped without a key), with CORS headers present and bridge pages frameable.
+Unchanged: `js/compatibility.js` rules, chemical data, severity levels, cited sources; consent and partner-window flows; assistant action/tool names and schemas; element ids, `data-*` hooks, form names and ARIA hooks used by scripts/agents; every safety warning, privacy notice and disclaimer condition; "Open Agentic Web" wording.
+
+## Verification (latest)
+
+- `npm test` — 40 passed.
+- `npm run check:networks` — OK both networks; partner checks OK.
+- Playwright + axe + Node behavior tests — see `docs/ui-redesign/PHASE-4-VERIFICATION.md`.
+- Local conformance (`check_site.mjs --local-site`) — PASS on both sites (real model request skipped without a key; expected P4/S2 local warnings).
+- Screenshots: `docs/screenshots/ui-redesign/before-*.png` (pre-redesign) and `after-*.png` / `after-benchshield-labels.png` at 360, 768, 1440.
+- Visual snapshot baselines are created only after the owner approves the new look.
