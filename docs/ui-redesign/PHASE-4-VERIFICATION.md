@@ -1,6 +1,6 @@
 # Phase 4 verification record
 
-Branch: `ui-redesign`. Phase 4 commits: `d2bd946` (round-2 fixes and refreshed evidence) and `0b41bc0` (round-3 peer styling fixes and refreshed peer screenshots), plus this verification record.
+Branch: `ui-redesign` (now merged into `main`). Phase 4 commits: `d2bd946` (round-2 fixes and refreshed evidence), `0b41bc0` (round-3 peer styling fixes and refreshed peer screenshots), `bb32e9c` (verification record), and `9bf3264` (the deployed `main` commit; identical tree minus `.github/workflows/ui-tests.yml`).
 
 ## Evidence artifacts
 
@@ -70,7 +70,8 @@ Behaviour coverage preserves the pre-redesign baseline: default bench, all three
 - `ui-reviewer` round 4 at `213dade`: **PASS** — 0 blockers; 1 minor (this verification record still had the round-3 placeholder line, fixed in this commit). Playwright: 24 passed, 3 expected missing-baseline snapshot failures; 40 Node tests pass; networks and partners OK; Never-change diff clean; fresh 360/768/1440 screenshots and pickup-window error state inspected.
 - `web-design-guidelines` self-review on the changed files: applied real findings (visible focus, 44 px targets, `touch-action`, tap highlight, reduced motion, explicit transitions, semantic buttons/links, labeled inputs, `aria-live`/`role="alert"` updates, theme-color, native select colors, skip link, no `outline: none`/`transition: all`/zoom blocking). Runtime-owned files were not edited per repo rules.
 
-## Pending owner approval
+## Deployment and pending items
 
+- **Render deployment (27 Dec 2026):** both static services (`benchshield-ryju` and `harbor-ehs-pickup-ryju`) were deployed and are **live** from commit `9bf3264` (now `origin/main`). Live checks confirm both pages show the redesigned UI, CSS contains the `benchshield-ui` tokens/fonts, no `localhost:8081`/`127.0.0.1:8080` links remain, and live `check_site.mjs` reports **PASS** on both sites (expected `P4 page.asks` warning; real model request skipped without a key).
+- **Workflow file scope blocker:** the stored GitHub OAuth credential lacks `workflow` scope, so `.github/workflows/ui-tests.yml` could not be pushed. The deployed commit `9bf3264` therefore contains everything except that workflow file; `.github/workflows/ui-tests.yml` is in the local follow-up commit on `main` (ahead of `origin/main` by one commit). Once the credential has `workflow` scope (or from an account/UI with permission), run `git push origin main` from this repo to add the workflow; Render will re-deploy the same UI from `main`.
 - Visual snapshot baselines under `tests/ui.spec.js-snapshots/` are **not** committed. Approve the new look first, then generate/commit baselines from a settled page capture.
-- Push/deployment: local `main` was fast-forwarded to this branch, but pushing to GitHub was rejected because the stored GitHub OAuth App credential lacks `workflow` scope for `.github/workflows/ui-tests.yml`. No remote branch or Render deployment was updated. After granting `workflow` scope (or pushing from an account/UI with permission), push `main`; Render auto-deploys both sites on pushes to `main`.
